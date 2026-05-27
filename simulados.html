@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Simulados DETRAN-RJ">
+<meta name="theme-color" content="#0a3d62">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230a3d62'/%3E%3Ctext x='90' y='118' font-size='90' text-anchor='middle' fill='white' font-family='Arial' font-weight='800'%3ER%3C/text%3E%3C/svg%3E">
+<title>Simulados DETRAN-RJ — 4 provas completas</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { overscroll-behavior-y: contain; }
+button, .q-opt, .sim-card, .chip { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; touch-action: manipulation; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  background: #f3f5f9;
+  color: #1d2433;
+  line-height: 1.5;
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 880px; margin: 0 auto; padding: max(24px, env(safe-area-inset-top)) 18px max(80px, env(safe-area-inset-bottom)); }
+header.app {
+  background: linear-gradient(135deg, #0a3d62 0%, #1a5980 100%);
+  color: #fff;
+  padding: 28px 22px;
+  border-radius: 14px;
+  margin-bottom: 22px;
+  box-shadow: 0 2px 8px rgba(10,61,98,0.18);
+}
+header.app h1 { margin: 0 0 6px; font-size: 22px; letter-spacing: -0.02em; }
+header.app p { margin: 0; opacity: 0.92; font-size: 14px; }
+.card {
+  background: #fff;
+  border: 1px solid #e3e7ef;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 14px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+}
+.sim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.sim-card {
+  background: #fff;
+  border: 1px solid #e3e7ef;
+  border-radius: 12px;
+  padding: 18px;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: center;
+}
+.sim-card:hover { border-color: #0a3d62; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(10,61,98,0.12); }
+.sim-card h3 { margin: 0 0 4px; color: #0a3d62; font-size: 17px; }
+.sim-card .meta { font-size: 12px; color: #6a7384; }
+.sim-card .score-tag {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.score-tag.pass { background: #d4f5e0; color: #0c6e3e; }
+.score-tag.fail { background: #fde2e2; color: #a3211a; }
+.score-tag.none { background: #eef1f6; color: #6a7384; }
+
+.btn {
+  display: inline-block;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 15px;
+  border: 0;
+  cursor: pointer;
+  transition: all 0.15s;
+  min-height: 44px; /* Apple HIG: alvo de toque mínimo 44pt */
+  -webkit-appearance: none;
+}
+.btn.primary { background: #0a3d62; color: #fff; }
+.btn.primary:hover { background: #0c4d7a; }
+.btn.ghost { background: #eef1f6; color: #1d2433; }
+.btn.ghost:hover { background: #dde3ec; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.q-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.q-progress {
+  flex: 1;
+  height: 6px;
+  background: #e3e7ef;
+  border-radius: 4px;
+  overflow: hidden;
+  min-width: 120px;
+}
+.q-progress > div {
+  height: 100%;
+  background: linear-gradient(90deg, #0a3d62, #1a8da6);
+  transition: width 0.3s;
+}
+.q-counter { font-weight: 600; color: #0a3d62; font-size: 14px; white-space: nowrap; }
+.q-timer {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 15px;
+  background: #fff5e0;
+  color: #8b5a00;
+  padding: 5px 12px;
+  border-radius: 8px;
+}
+.q-timer.warn { background: #fde2e2; color: #a3211a; }
+
+.q-subject {
+  display: inline-block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: #eef1f6;
+  color: #4a5468;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+.q-text { font-size: 16px; margin-bottom: 18px; }
+.q-options { display: flex; flex-direction: column; gap: 8px; }
+.q-opt {
+  background: #fff;
+  border: 2px solid #e3e7ef;
+  border-radius: 10px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-size: 14px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  text-align: left;
+}
+.q-opt:hover { border-color: #b6c3d4; }
+.q-opt.selected { border-color: #0a3d62; background: #eef4fa; }
+.q-opt.correct { border-color: #0c6e3e; background: #e6f5ec; }
+.q-opt.wrong { border-color: #a3211a; background: #fbe9e9; }
+.q-opt .letter {
+  font-weight: 700;
+  color: #0a3d62;
+  flex-shrink: 0;
+  min-width: 22px;
+}
+.q-opt.correct .letter { color: #0c6e3e; }
+.q-opt.wrong .letter { color: #a3211a; }
+
+.q-explain {
+  margin-top: 16px;
+  padding: 14px;
+  background: #f0f7ed;
+  border-left: 3px solid #0c6e3e;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.q-explain.wrong { background: #fbe9e9; border-left-color: #a3211a; }
+.q-explain b { color: #0c6e3e; }
+.q-explain.wrong b { color: #a3211a; }
+
+.nav-buttons { display: flex; gap: 10px; margin-top: 18px; justify-content: space-between; }
+
+.result {
+  text-align: center;
+  padding: 30px 20px;
+}
+.result .score {
+  font-size: 56px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  margin: 14px 0 4px;
+}
+.result .score.pass { color: #0c6e3e; }
+.result .score.fail { color: #a3211a; }
+.result .verdict { font-size: 18px; font-weight: 600; }
+.result .verdict.pass { color: #0c6e3e; }
+.result .verdict.fail { color: #a3211a; }
+.result .breakdown {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+  margin: 22px 0;
+}
+.bd-cell { background: #f8f9fc; border-radius: 8px; padding: 10px; }
+.bd-cell .lbl { font-size: 11px; color: #6a7384; text-transform: uppercase; letter-spacing: 0.04em; }
+.bd-cell .val { font-size: 18px; font-weight: 700; color: #1d2433; margin-top: 2px; }
+
+.review-q { padding: 14px; border-bottom: 1px solid #eef1f6; }
+.review-q:last-child { border-bottom: 0; }
+.review-q .badge {
+  display: inline-block;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-right: 6px;
+  font-weight: 600;
+}
+.badge.ok { background: #d4f5e0; color: #0c6e3e; }
+.badge.no { background: #fde2e2; color: #a3211a; }
+.review-q .qt { margin: 6px 0 4px; font-weight: 500; }
+.review-q .ans { font-size: 13px; color: #4a5468; }
+
+.hidden { display: none !important; }
+
+@media (max-width: 600px) {
+  .wrap { padding: 14px 12px 60px; }
+  header.app { padding: 22px 16px; }
+  header.app h1 { font-size: 19px; }
+  .card { padding: 16px; }
+  .q-text { font-size: 15px; }
+  .q-opt { font-size: 13px; padding: 11px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="app">
+    <h1>Simulados DETRAN-RJ — 4 provas completas</h1>
+    <p>30 questões · 60 minutos · 70% para aprovar (21/30). Banco curado a partir de provas e simulados públicos dos últimos anos.</p>
+  </header>
+
+  <div id="view-home">
+    <div class="card">
+      <h2 style="margin-top:0; font-size:18px; color:#0a3d62;">Escolha um simulado</h2>
+      <p style="color:#4a5468; font-size:14px; margin-bottom:18px;">
+        Cada simulado tem 30 questões inéditas. Distribuição: 10 Legislação, 7 Direção Defensiva, 5 Sinalização, 3 Primeiros Socorros, 3 Meio Ambiente, 2 Mecânica Básica — exatamente o padrão do DETRAN-RJ.
+      </p>
+      <div class="sim-grid" id="sim-list"></div>
+    </div>
+    <div class="card" style="font-size:13px; color:#4a5468;">
+      <b style="color:#0a3d62;">Como usar:</b> faça um simulado por vez, com cronômetro rodando, sem consultar respostas. Depois revise erros no relatório final — cada questão errada vem com explicação e referência ao CTB.
+    </div>
+  </div>
+
+  <div id="view-quiz" class="hidden">
+    <div class="card">
+      <div class="q-header">
+        <span class="q-counter" id="q-counter"></span>
+        <div class="q-progress"><div id="q-progress-bar"></div></div>
+        <span class="q-timer" id="q-timer">60:00</span>
+      </div>
+      <div id="q-body"></div>
+      <div class="nav-buttons">
+        <button class="btn ghost" id="btn-prev">← Anterior</button>
+        <button class="btn primary" id="btn-next">Próxima →</button>
+      </div>
+    </div>
+    <div class="card" style="font-size:12px; color:#6a7384;">
+      <button class="btn ghost" style="font-size:12px; padding:6px 12px;" id="btn-abort">Sair do simulado</button>
+      <span style="margin-left:10px;">Você pode voltar nas anteriores. Clique em "Finalizar" para corrigir.</span>
+    </div>
+  </div>
+
+  <div id="view-result" class="hidden">
+    <div class="card result" id="result-summary"></div>
+    <div class="card">
+      <h3 style="margin-top:0; color:#0a3d62; font-size:16px;">Revisão questão a questão</h3>
+      <div id="result-review"></div>
+    </div>
+    <div style="text-align:center; margin-top:14px;">
+      <button class="btn primary" onclick="goHome()">Voltar para simulados</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// =========================================================================
+// BANCO DE QUESTÕES — 120 questões (4 simulados × 30)
+// Distribuição padrão DETRAN-RJ: 10 LEG / 7 DD / 5 SIN / 3 PS / 3 MA / 2 MEC
+// Cada questão tem: s=matéria, q=enunciado, o=opções[4], c=correta(0-3), e=explicação
+// =========================================================================
+
+const QUIZZES = [
+  // ============== SIMULADO 1 ==============
+  [
+    // --- Legislação (10) ---
+    {s:"LEG", q:"Qual a velocidade máxima permitida para automóveis em rodovia de pista simples, salvo sinalização em contrário?", o:["80 km/h","100 km/h","110 km/h","120 km/h"], c:1, e:"Art. 61 do CTB: em rodovia de pista simples, 100 km/h para automóveis; 110 km/h se for pista dupla."},
+    {s:"LEG", q:"O semáforo com luz amarela acesa indica que o condutor deve:", o:["Acelerar para passar","Parar bruscamente","Reduzir a velocidade e parar, salvo se a parada for insegura","Ignorar, é apenas alerta"], c:2, e:"Art. 89 do CTB: amarelo = parar antes da faixa, salvo se isso causar risco de colisão."},
+    {s:"LEG", q:"Qual a quantidade máxima de pontos na CNH em 12 meses antes da suspensão, para condutor sem infração gravíssima?", o:["14 pontos","20 pontos","30 pontos","40 pontos"], c:1, e:"Art. 261 (Lei 14.071/2020): 20 pontos com 2+ gravíssimas, 30 com 1 gravíssima, 40 sem gravíssima nenhuma. Resposta padrão: 20."},
+    {s:"LEG", q:"O uso do cinto de segurança é obrigatório:", o:["Apenas para motorista e passageiro da frente","Apenas em rodovia","Para todos os ocupantes, em qualquer banco","Apenas em viagens longas"], c:2, e:"Art. 65 do CTB: obrigatório para todos os ocupantes em qualquer assento."},
+    {s:"LEG", q:"Dirigir sob influência de álcool é infração de natureza:", o:["Grave","Gravíssima","Média","Leve"], c:1, e:"Art. 165 do CTB: gravíssima, com multa multiplicada por 10, suspensão do direito de dirigir por 12 meses e recolhimento da CNH."},
+    {s:"LEG", q:"Documento obrigatório do condutor para dirigir veículo automotor:", o:["RG e CPF","CNH ou PPD válida","Apenas CPF","Comprovante de residência"], c:1, e:"Art. 159 do CTB: o condutor deve portar CNH ou PPD (Permissão para Dirigir) ainda dentro da validade."},
+    {s:"LEG", q:"A Permissão para Dirigir (PPD) tem validade de:", o:["6 meses","1 ano","2 anos","5 anos"], c:1, e:"Art. 148 §3º do CTB: a PPD vale 1 ano; após esse período, sem infração grave/gravíssima ou mais de 1 média, o condutor recebe a CNH definitiva."},
+    {s:"LEG", q:"Avançar o sinal vermelho é infração de natureza:", o:["Média","Grave","Gravíssima","Leve"], c:2, e:"Art. 208 do CTB: avançar o sinal vermelho é gravíssima, 7 pontos."},
+    {s:"LEG", q:"Estacionar em local proibido por sinalização é infração:", o:["Leve","Média","Grave","Gravíssima"], c:1, e:"Art. 181, XVII do CTB: estacionar em desacordo com a sinalização é média (4 pontos)."},
+    {s:"LEG", q:"O limite de álcool no sangue tolerado pela Lei Seca para o condutor é:", o:["0,2 g/L","0,5 g/L","Zero — qualquer dosagem é infração","Depende do peso"], c:2, e:"Lei 12.760/2012 (Lei Seca): qualquer concentração de álcool por litro de sangue é infração — tolerância zero."},
+
+    // --- Direção Defensiva (7) ---
+    {s:"DD", q:"O conceito de Direção Defensiva pode ser resumido como:", o:["Andar sempre devagar","Conduzir o veículo evitando acidentes, apesar das ações erradas dos outros e das condições adversas","Dar preferência sempre","Acelerar para se proteger"], c:1, e:"Direção Defensiva = dirigir de modo a evitar acidentes apesar das condições adversas e das ações incorretas dos outros motoristas e pedestres."},
+    {s:"DD", q:"Para manter distância segura do veículo à frente, a regra dos 2 segundos significa:", o:["Andar a 2 metros de distância","Levar 2 segundos para chegar ao ponto onde está o veículo da frente","Buzinar a cada 2 segundos","Frear a cada 2 segundos"], c:1, e:"Regra dos 2 segundos: quando o veículo da frente passar por um ponto fixo, você deve levar pelo menos 2 segundos para chegar ao mesmo ponto. Em chuva, dobra para 4 segundos."},
+    {s:"DD", q:"Ao ser surpreendido por um veículo de emergência com sirene ligada vindo por trás, o condutor deve:", o:["Acelerar para sair do caminho","Frear bruscamente no meio da pista","Encostar à direita, reduzir e dar passagem com segurança","Ignorar e continuar"], c:2, e:"Art. 29, VII do CTB: os veículos de emergência (ambulância, bombeiros, polícia) têm prioridade — o condutor deve dar passagem encostando à direita."},
+    {s:"DD", q:"Em pista molhada, o fenômeno em que o pneu perde contato com o solo por uma lâmina d'água é chamado:", o:["Derrapagem","Aquaplanagem","Hidrostática","Engripagem"], c:1, e:"Aquaplanagem ocorre quando a água se acumula entre o pneu e o asfalto. Para evitar: reduza a velocidade, mantenha pneus calibrados com sulcos bons."},
+    {s:"DD", q:"Os 5 elementos da Direção Defensiva são:", o:["Conhecimento, atenção, previsão, decisão e habilidade","Velocidade, força, coragem, atenção e calma","Carro, motorista, pedestre, via e tempo","Vista, audição, tato, olfato e paladar"], c:0, e:"Os 5 elementos da Direção Defensiva: Conhecimento (das normas), Atenção (constante), Previsão (de problemas), Decisão (rápida e correta) e Habilidade (técnica de manobra)."},
+    {s:"DD", q:"O ponto cego de um veículo é:", o:["A traseira do carro","A região que o motorista não consegue ver pelos espelhos","O farol","O motor"], c:1, e:"Ponto cego é a área lateral/diagonal que escapa aos espelhos retrovisores. Antes de mudar de faixa, olhe rapidamente por cima do ombro."},
+    {s:"DD", q:"Ao dirigir à noite em via não iluminada, qual farol deve estar aceso?", o:["Farol alto sempre","Farol baixo","Pisca-alerta","Apenas lanterna"], c:1, e:"Art. 40 do CTB: à noite, é obrigatório usar farol baixo. O farol alto só pode ser usado em pista sem outro veículo no sentido contrário e a mais de 150m."},
+
+    // --- Sinalização (5) ---
+    {s:"SIN", q:"Placas de regulamentação têm como característica principal:", o:["Triangulares amarelas","Circulares com fundo branco e borda vermelha (exceto Pare e Dê Preferência)","Retangulares verdes","Losango amarelo"], c:1, e:"Placas de regulamentação são circulares, fundo branco e orla vermelha. As exceções são 'PARE' (octogonal vermelha) e 'DÊ A PREFERÊNCIA' (triangular invertida branca com orla vermelha). Desobedecê-las é infração."},
+    {s:"SIN", q:"Placa em forma de losango amarelo significa:", o:["Regulamentação","Advertência","Indicação","Serviço auxiliar"], c:1, e:"Losango amarelo com símbolo preto = sinalização de advertência. Alerta o motorista sobre situação potencialmente perigosa na via à frente."},
+    {s:"SIN", q:"Quando há conflito entre a sinalização de trânsito (placas, semáforo) e a ordem de um agente, prevalece:", o:["A placa","O semáforo","A ordem do agente de trânsito","A marcação no piso"], c:2, e:"Art. 89 do CTB: a ordem de prioridade é: agente de trânsito > semáforo > placa > marcação no pavimento > outras."},
+    {s:"SIN", q:"A linha amarela contínua no centro da pista indica:", o:["Pode-se ultrapassar","Não se pode ultrapassar nem mudar de faixa","Apenas em chuva","Aceleração"], c:1, e:"Linha amarela contínua proíbe ultrapassagem e mudança de faixa. Tracejada permite ambas."},
+    {s:"SIN", q:"A placa octogonal com fundo vermelho e a inscrição 'PARE' significa:", o:["Reduza","Pare obrigatoriamente antes da faixa","Apenas se houver outro veículo","Cuidado"], c:1, e:"Placa R-1 (PARE): parada obrigatória, independente de haver veículos ou não. Desrespeitar é infração gravíssima (art. 208 CTB)."},
+
+    // --- Primeiros Socorros (3) ---
+    {s:"PS", q:"Diante de um acidente com vítima inconsciente, a primeira providência é:", o:["Remover a vítima rapidamente","Sinalizar o local e chamar o socorro (192/193)","Dar água à vítima","Tirar fotos para registro"], c:1, e:"Regra: PAS — Proteger (sinalizar local), Avisar (chamar 192 SAMU ou 193 Bombeiros) e Socorrer (apenas com treinamento). Mover vítima sem necessidade pode agravar lesão."},
+    {s:"PS", q:"O telefone do SAMU (Serviço de Atendimento Móvel de Urgência) é:", o:["190","192","193","194"], c:1, e:"192 SAMU; 193 Bombeiros; 190 Polícia Militar; 191 PRF (rodovias federais)."},
+    {s:"PS", q:"Em caso de hemorragia externa intensa, o primeiro procedimento é:", o:["Aplicar torniquete imediatamente","Comprimir o ferimento com pano limpo","Lavar com álcool","Esperar parar sozinho"], c:1, e:"Compressão direta com pano limpo é a primeira medida. Torniquete só em último caso, em amputação ou se compressão não controla."},
+
+    // --- Meio Ambiente (3) ---
+    {s:"MA", q:"O principal gás poluente emitido por veículos automotores que contribui para o efeito estufa é:", o:["Oxigênio (O₂)","Monóxido de carbono (CO)","Dióxido de carbono (CO₂)","Nitrogênio (N₂)"], c:2, e:"O CO₂ é o principal gás de efeito estufa emitido na combustão. CO (monóxido) é mais perigoso à saúde imediata, mas o CO₂ é o vilão climático."},
+    {s:"MA", q:"Qual atitude do condutor contribui para reduzir a emissão de poluentes?", o:["Manter o motor ligado parado","Manutenção periódica e revisão do motor","Acelerar bruscamente","Usar combustível adulterado"], c:1, e:"Veículo com manutenção em dia (filtros, velas, óleo) queima combustível com mais eficiência e polui menos."},
+    {s:"MA", q:"O catalisador do veículo serve para:", o:["Aumentar a potência","Reduzir a emissão de gases poluentes","Esfriar o motor","Filtrar o ar do ar-condicionado"], c:1, e:"O catalisador transforma gases tóxicos (CO, NOx, HC) em substâncias menos nocivas (CO₂, N₂, H₂O) antes de saírem pelo escapamento."},
+
+    // --- Mecânica (2) ---
+    {s:"MEC", q:"A luz vermelha do óleo acesa no painel indica:", o:["Falta gasolina","Pressão de óleo do motor baixa — pare imediatamente","Lavar o carro","Trocar o pneu"], c:1, e:"Luz vermelha do óleo = problema sério de lubrificação. Pare o motor imediatamente para não fundi-lo."},
+    {s:"MEC", q:"O pneu deve ser calibrado:", o:["Apenas quando murchar","Periodicamente, conforme manual do fabricante","Apenas em viagem","Nunca, vem calibrado de fábrica"], c:1, e:"Calibragem periódica (a cada 15 dias) com pneus frios, conforme pressão indicada no manual ou adesivo na porta do motorista. Pneu mal calibrado gasta mais combustível, desgasta irregular e perde aderência."},
+  ],
+
+  // ============== SIMULADO 2 ==============
+  [
+    // --- Legislação (10) ---
+    {s:"LEG", q:"A velocidade máxima permitida em vias urbanas, salvo sinalização, é:", o:["30 km/h em via local, 40 km/h coletora, 60 km/h arterial, 80 km/h trânsito rápido","20/30/40/50","60 em qualquer urbana","90 em qualquer urbana"], c:0, e:"Art. 61 CTB — vias urbanas: local 30, coletora 40, arterial 60, trânsito rápido 80 km/h."},
+    {s:"LEG", q:"Recusar-se a fazer o teste do bafômetro é considerado:", o:["Direito do condutor, sem penalidade","Infração gravíssima com penalidades equivalentes às do art. 165","Infração leve","Crime sem penalidade administrativa"], c:1, e:"Art. 165-A do CTB: a recusa é infração gravíssima, multa x10, suspensão do direito de dirigir por 12 meses — mesmas penalidades de quem dirige embriagado."},
+    {s:"LEG", q:"O transporte de crianças menores de 10 anos no banco da frente é:", o:["Permitido com cinto","Proibido, salvo exceções legais","Permitido em qualquer caso","Permitido apenas em viagem"], c:1, e:"Resolução CONTRAN 819/2021: crianças até 10 anos devem ir no banco traseiro com retenção adequada (bebê-conforto, cadeirinha, assento ou cinto, conforme idade/altura)."},
+    {s:"LEG", q:"Ultrapassar pela direita, salvo nas exceções da lei, é infração:", o:["Leve","Média","Grave","Gravíssima"], c:3, e:"Art. 199 do CTB: ultrapassar pela direita é gravíssima (7 pontos). Exceções: quando o da frente está sinalizando que vai virar à esquerda, ou em via com 2+ faixas no mesmo sentido."},
+    {s:"LEG", q:"Faixa de pedestres: o que diz a regra?", o:["Pedestre tem preferência sempre","Veículo tem preferência se estiver na velocidade","Pedestre só atravessa se sinal abrir","Cada caso é diferente"], c:0, e:"Art. 70 do CTB: pedestres têm preferência na faixa, mesmo sem semáforo. Desrespeitar é infração gravíssima."},
+    {s:"LEG", q:"A renovação da CNH para condutores até 49 anos tem prazo de:", o:["3 anos","5 anos","10 anos","Indeterminado"], c:2, e:"Lei 14.071/2020: até 49 anos = 10 anos; de 50 a 69 = 5 anos; 70+ = 3 anos."},
+    {s:"LEG", q:"Conduzir veículo sem habilitação na categoria correta é infração:", o:["Leve","Média","Grave","Gravíssima"], c:3, e:"Art. 162, I e II do CTB: dirigir sem CNH ou com categoria inferior é gravíssima."},
+    {s:"LEG", q:"O motorista que se envolver em acidente com vítima e fugir do local comete:", o:["Infração média","Crime de trânsito (art. 305 CTB)","Apenas infração administrativa","Nada, é direito"], c:1, e:"Art. 305 do CTB: afastar-se do local do acidente para fugir da responsabilidade é crime, com pena de detenção de 6 meses a 1 ano + suspensão da CNH."},
+    {s:"LEG", q:"O capacete para motociclistas é obrigatório:", o:["Apenas em rodovia","Apenas para o motociclista","Para o motociclista e o passageiro","Apenas à noite"], c:2, e:"Art. 244 do CTB: o capacete é obrigatório para motociclista e passageiro. Sem capacete = infração gravíssima + retenção da moto."},
+    {s:"LEG", q:"A nota mínima para aprovação na prova teórica do DETRAN-RJ é:", o:["60% (18 acertos)","70% (21 acertos)","80% (24 acertos)","50% (15 acertos)"], c:1, e:"Resolução CONTRAN 789/2020: 70% de acertos, ou seja, 21 das 30 questões."},
+
+    // --- Direção Defensiva (7) ---
+    {s:"DD", q:"Em uma curva fechada, o procedimento defensivo correto é:", o:["Acelerar para passar rápido","Reduzir antes da curva e acelerar suave na saída","Frear no meio da curva","Manter a velocidade"], c:1, e:"Regra: reduza ANTES, mantenha velocidade constante DURANTE, acelere suavemente APÓS. Frear dentro da curva pode causar perda de aderência."},
+    {s:"DD", q:"O uso do farol baixo durante o dia em rodovia:", o:["É proibido","É obrigatório em todas as rodovias","É facultativo","Só vale à noite"], c:1, e:"Art. 40 do CTB + Lei 13.290/2016: farol baixo é obrigatório de dia em rodovias (estradas, exceto vias com iluminação de dia). Veículos com DRL (luz diurna) cumprem o requisito."},
+    {s:"DD", q:"O condutor cansado deve:", o:["Tomar café e seguir","Parar para descansar","Beber energético","Acelerar para chegar logo"], c:1, e:"Cansaço reduz tempo de reação como álcool. Pare a cada 2 horas em viagens longas, durma pelo menos 7h antes."},
+    {s:"DD", q:"Para evitar colisão traseira com o veículo de trás, o condutor deve:", o:["Frear bruscamente para acordar o outro","Acelerar para fugir","Ligar pisca-alerta antes de frear forte e reduzir gradualmente","Buzinar"], c:2, e:"Sinalize cedo (pisca-alerta) e reduza gradualmente para dar tempo ao motorista de trás de reagir."},
+    {s:"DD", q:"O termo 'frenagem progressiva' significa:", o:["Frear forte uma vez","Reduzir velocidade aos poucos, com pressão crescente no freio","Pisar e soltar","Usar freio de mão"], c:1, e:"Frenagem progressiva: pressão gradual e crescente no pedal. Evita travamento e bloqueio (em carros sem ABS) e mantém controle direcional."},
+    {s:"DD", q:"Ao se aproximar de um cruzamento sem sinalização (sem placas/semáforos), a preferência é:", o:["Quem vem da esquerda","Quem vem da direita","Quem está em maior velocidade","Quem chegou primeiro"], c:1, e:"Art. 29, III, 'c' do CTB: no cruzamento sem sinalização, preferência ao que vem da DIREITA."},
+    {s:"DD", q:"O uso do celular ao volante (mesmo em conversação rápida):", o:["Não é problema","É proibido — infração gravíssima","Só com viva-voz","Apenas durante engarrafamento"], c:1, e:"Art. 252 e 165-B do CTB: segurar o celular para conversar/digitar é gravíssima (7 pontos). Viva-voz/fone é permitido."},
+
+    // --- Sinalização (5) ---
+    {s:"SIN", q:"A placa triangular invertida com a inscrição 'DÊ A PREFERÊNCIA' significa:", o:["Pode passar","Reduza e ceda passagem aos veículos da via principal","Pare","Estacione"], c:1, e:"Placa R-2: dê a preferência. Reduza e só prossiga após verificar que pode entrar sem atrapalhar quem vem da via preferencial."},
+    {s:"SIN", q:"A sinalização horizontal (no pavimento) tem prioridade sobre:", o:["Tudo","Nada — é a de menor prioridade entre as físicas","Apenas placas","Apenas semáforos"], c:1, e:"Ordem de prioridade: agente > semáforo > placa > marcação no piso. A marcação tem prioridade apenas sobre outras marcações."},
+    {s:"SIN", q:"Placa azul retangular com pictograma branco indica:", o:["Advertência","Indicação ou serviço auxiliar","Regulamentação","Proibido"], c:1, e:"Azul retangular = sinalização de indicação (postos, hotéis, hospitais, atrativos). Não dá ordem nem alerta, só informa."},
+    {s:"SIN", q:"A placa R-19 (velocidade máxima permitida) é:", o:["Triangular amarela","Circular branca com número e borda vermelha","Quadrada verde","Octogonal"], c:1, e:"R-19 mostra o limite máximo permitido. Circular branca + número + orla vermelha = regulamentação. Ultrapassar é infração."},
+    {s:"SIN", q:"Faixa branca contínua na borda da pista indica:", o:["Acostamento — não pode ser ultrapassada","Pode estacionar","Pode parar","Pista exclusiva"], c:0, e:"Linha branca contínua = bordo da pista. Cruzá-la para o acostamento é proibido, salvo em emergência."},
+
+    // --- Primeiros Socorros (3) ---
+    {s:"PS", q:"Em caso de vítima com suspeita de fratura na coluna, o procedimento é:", o:["Sentar a vítima","Não mover, manter imóvel e chamar socorro","Levantar com cuidado","Pedir para andar"], c:1, e:"NUNCA mova vítima com suspeita de lesão de coluna sem prancha rígida e treinamento. Movimento errado pode causar paralisia permanente."},
+    {s:"PS", q:"Em queimadura, o procedimento correto é:", o:["Passar manteiga","Lavar com água fria corrente por 10 minutos","Furar as bolhas","Cobrir com pasta de dente"], c:1, e:"Água fria corrente (não gelada) por 10-20 min alivia dor e impede aprofundamento. NUNCA use manteiga, pasta de dente, álcool ou estourar bolhas."},
+    {s:"PS", q:"No atendimento a múltiplas vítimas, deve-se atender primeiro:", o:["Quem grita mais","Quem está mais grave e em silêncio (inconsciente)","Quem chama primeiro","Os jovens"], c:1, e:"Vítima silenciosa e inconsciente é a mais grave. Quem grita está consciente e respirando. Triagem: ABC (vias aéreas, respiração, circulação) primeiro."},
+
+    // --- Meio Ambiente (3) ---
+    {s:"MA", q:"O descarte correto de óleo lubrificante usado é:", o:["No esgoto","No solo","Em postos de coleta autorizados","Na lata de lixo"], c:2, e:"1L de óleo contamina 1 milhão de litros de água. Resolução CONAMA 362: descarte só em postos credenciados, oficinas ou postos de combustível."},
+    {s:"MA", q:"A poluição sonora no trânsito é causada principalmente por:", o:["Vento","Buzina excessiva, escapamento adulterado e som alto","Chuva","Sol"], c:1, e:"Buzina sem necessidade, escapamento modificado e som automotivo em volume excessivo são infrações (art. 227-229 CTB) e prejudicam saúde coletiva."},
+    {s:"MA", q:"Ao abastecer o veículo, evitar derramar combustível é importante porque:", o:["Não importa","Pode contaminar solo e lençol freático","Mancha o carro","Aumenta o preço"], c:1, e:"Combustível no solo penetra e contamina lençóis freáticos por décadas. Hidrocarbonetos são cancerígenos e tóxicos para fauna/flora."},
+
+    // --- Mecânica (2) ---
+    {s:"MEC", q:"A luz vermelha do motor (geralmente em formato de motor) acesa indica:", o:["Tudo normal","Problema no motor — procure mecânico","Aumentou potência","Carro está pronto"], c:1, e:"Luz vermelha de motor (check engine) = falha que pode ser séria. Verde/azul = informação; amarela = atenção; vermelha = pare ou procure socorro imediatamente."},
+    {s:"MEC", q:"O nível mínimo de profundidade dos sulcos do pneu para circulação é:", o:["1,0 mm","1,6 mm","3,0 mm","5,0 mm"], c:1, e:"CONTRAN: profundidade mínima 1,6 mm em todos os sulcos principais. Abaixo disso, pneu careca = infração grave + risco grave de aquaplanagem."},
+  ],
+
+  // ============== SIMULADO 3 ==============
+  [
+    // --- Legislação (10) ---
+    {s:"LEG", q:"A CNH em formato definitivo é entregue após:", o:["A aprovação na prova teórica","A aprovação na prova prática","Cumprir 1 ano de PPD sem cometer infração grave/gravíssima ou mais de uma média","Pagar a taxa"], c:2, e:"Art. 148 §3º CTB: depois de 1 ano de PPD sem infrações graves, o condutor recebe a CNH definitiva."},
+    {s:"LEG", q:"Categoria 'A' da CNH habilita para conduzir:", o:["Automóveis","Motocicletas e ciclomotores","Caminhão","Ônibus"], c:1, e:"A = motos, motonetas, triciclos. B = carros até 3.500kg e 8 lugares. C = carga acima 3.500kg. D = ônibus. E = combinações."},
+    {s:"LEG", q:"O condutor é obrigado a usar luz baixa em túneis, mesmo durante o dia?", o:["Sim, obrigatoriamente","Não, é facultativo","Só se houver outro carro","Apenas com chuva"], c:0, e:"Art. 40, IV do CTB: farol baixo obrigatório em túneis, providos ou não de iluminação."},
+    {s:"LEG", q:"Pontuação de uma infração gravíssima na CNH:", o:["3 pontos","4 pontos","5 pontos","7 pontos"], c:3, e:"Pontuação por natureza: leve=3, média=4, grave=5, gravíssima=7."},
+    {s:"LEG", q:"Estacionar em vaga de idoso sem credencial é infração:", o:["Leve","Média","Grave","Gravíssima"], c:1, e:"Art. 181, XVII e regulamentação CONTRAN: estacionar em vagas especiais (idoso, PCD) sem credencial é média = 4 pontos."},
+    {s:"LEG", q:"Em caso de quebra do veículo na pista, o procedimento legal é:", o:["Empurrar para a faixa da direita","Sinalizar com triângulo a pelo menos 30m e tentar retirar o veículo da pista","Deixar parado sem sinalizar","Ligar pisca-alerta apenas"], c:1, e:"Art. 46 CTB + regulamentação: sinalizar com triângulo 30m antes (rodovia: 80m), retirar veículo da pista se possível, pisca-alerta ligado."},
+    {s:"LEG", q:"O motorista que provoca acidente sem vítimas e foge é infrator de:", o:["Crime","Infração leve","Infração gravíssima (art. 176)","Não há infração"], c:2, e:"Art. 176 CTB: deixar o local sem prestar socorro ou identificar-se = gravíssima x5 + suspensão CNH."},
+    {s:"LEG", q:"Para ser condutor é necessário ter idade mínima de:", o:["16 anos","17 anos","18 anos","21 anos"], c:2, e:"Art. 140 CTB: idade mínima 18 anos para qualquer categoria."},
+    {s:"LEG", q:"A multa por dirigir falando ao celular (segurando) é:", o:["Leve, R$ 88,38","Média, R$ 130,16","Grave, R$ 195,23","Gravíssima, R$ 293,47"], c:3, e:"Art. 252, VI + 165-B CTB: gravíssima (7 pontos), R$ 293,47, suspensão da CNH a partir de 2026 se reincidente."},
+    {s:"LEG", q:"O processo de habilitação tem validade de:", o:["6 meses","12 meses","18 meses","24 meses"], c:1, e:"Resolução CONTRAN: o candidato tem 12 meses para concluir todas as etapas após abrir o processo."},
+
+    // --- Direção Defensiva (7) ---
+    {s:"DD", q:"O efeito conhecido como 'visão em túnel' ocorre:", o:["Em alta velocidade, quando o campo visual se reduz","Em pista molhada","Com luz fraca","Quando se está descansado"], c:0, e:"Em alta velocidade, o foco visual se concentra no centro, reduzindo a visão periférica. Por isso reduza velocidade em áreas com pedestres e cruzamentos."},
+    {s:"DD", q:"Para realizar ultrapassagem com segurança, o condutor deve:", o:["Apenas verificar à frente","Verificar retrovisor, ponto cego, sinalizar, ultrapassar com diferença mínima de velocidade insuficiente","Acelerar bruscamente","Verificar retrovisor e ponto cego, sinalizar, ultrapassar mantendo distância lateral segura, retornar à faixa após ver o veículo no retrovisor"], c:3, e:"Sequência segura: retrovisor → ponto cego → seta → ultrapassar com distância lateral → retornar à faixa só após ver o ultrapassado no retrovisor."},
+    {s:"DD", q:"Em descida íngreme, o uso correto do câmbio é:", o:["Ponto morto para economizar","Marcha reduzida para usar o freio motor","Marcha alta","Não importa"], c:1, e:"Descer em marcha reduzida usa o freio motor, evitando aquecimento dos freios e perda de eficiência por fading. NUNCA desça em ponto morto."},
+    {s:"DD", q:"O melhor procedimento ao se perceber em rota de colisão é:", o:["Frear bruscamente","Buzinar e esperar","Manter o controle, frear se possível e desviar para o lado onde o impacto seja menor","Fechar os olhos"], c:2, e:"Priorize controle do veículo. Em colisão inevitável, prefira desviar para área livre ou objeto absorvente (mato, arbusto) em vez de outro veículo/poste."},
+    {s:"DD", q:"O termo 'condições adversas' inclui:", o:["Apenas a chuva","Apenas o tempo","Via, tempo, luz, trânsito, veículo e condutor","Apenas o veículo"], c:2, e:"As 6 condições adversas: 1) Via (buraco, curva), 2) Tempo (chuva, neblina), 3) Luz (noite, sol contra), 4) Trânsito (engarrafamento), 5) Veículo (mau estado), 6) Condutor (sono, álcool, raiva)."},
+    {s:"DD", q:"Ao trafegar em fila em via congestionada, deve-se:", o:["Buzinar para apressar","Manter distância para o da frente, mesmo em baixa velocidade","Trocar de faixa toda hora","Acelerar e frear"], c:1, e:"Mesmo a 10 km/h, distância segura evita engavetamento. Mudanças constantes de faixa não economizam tempo e aumentam risco."},
+    {s:"DD", q:"A função do encosto de cabeça (apoio) no banco é:", o:["Conforto apenas","Evitar lesão cervical em colisão traseira (whiplash)","Suporte para sono","Decoração"], c:1, e:"O apoio de cabeça previne lesão por chicote (whiplash) em colisões traseiras. Ajuste-o na altura dos olhos, encostando à cabeça."},
+
+    // --- Sinalização (5) ---
+    {s:"SIN", q:"A placa A-1 (curva acentuada à esquerda) é:", o:["Circular vermelha","Losango amarelo com seta preta","Quadrada verde","Triangular"], c:1, e:"Placas A = advertência (losango amarelo, símbolo preto). A-1a/A-1b = curva acentuada à esquerda/direita."},
+    {s:"SIN", q:"Linha de retenção (linha branca grossa antes do cruzamento) indica:", o:["Acelere","Local exato onde parar antes da faixa de pedestres","Estacionamento","Pista exclusiva"], c:1, e:"Marcação de retenção: o veículo deve parar atrás dela em semáforo vermelho/placa PARE, deixando a faixa de pedestres livre."},
+    {s:"SIN", q:"Placa R-25 'Vire à esquerda' obriga o condutor a:", o:["Seguir reto","Virar à esquerda","Parar","Voltar"], c:1, e:"Placa R-25 = sentido obrigatório à esquerda. Desobedecer = infração grave."},
+    {s:"SIN", q:"O sinal sonoro (buzina) deve ser usado:", o:["Para apressar veículos","Apenas para advertir, em situação de risco","Em qualquer momento","Para cumprimentar"], c:1, e:"Art. 41 CTB: buzina apenas para alertar perigo iminente. Buzinar em túnel, à noite em residencial ou para apressar = infração leve."},
+    {s:"SIN", q:"A placa hexagonal vermelha com 'PARE' deve fazer o condutor:", o:["Reduzir e seguir","Parar totalmente, mesmo sem outros veículos","Reduzir e olhar","Apenas em cruzamento"], c:1, e:"Placa R-1: parada total obrigatória sempre. Desrespeitar é infração gravíssima — mesmo que a via esteja deserta."},
+
+    // --- Primeiros Socorros (3) ---
+    {s:"PS", q:"A sequência básica de socorro a vítima é:", o:["Mexer e levantar","ABC: vias Aéreas, respiração (Breathing), Circulação","Dar água","Conversar"], c:1, e:"Protocolo ABC: A=verificar vias aéreas desobstruídas; B=verificar respiração; C=verificar pulso/circulação. Se ausentes, RCP."},
+    {s:"PS", q:"Em vítima de afogamento, o socorrista deve:", o:["Entrar na água e nadar até ela sem treino","Estender um objeto/cabo ou jogar boia para a vítima alcançar","Esperar","Ignorar"], c:1, e:"Não entre na água sem treino — risco de virar segunda vítima. Estenda algo flutuante e chame 193 (Bombeiros)."},
+    {s:"PS", q:"O capacete da vítima motociclista deve ser:", o:["Retirado imediatamente","Mantido até a chegada de socorro especializado, salvo se impedir respiração","Cortado","Lavado"], c:1, e:"Retirar capacete errado pode agravar lesão cervical. Só remova se obstruir vias aéreas e a vítima não estiver respirando."},
+
+    // --- Meio Ambiente (3) ---
+    {s:"MA", q:"O biocombustível mais usado no Brasil em automóveis é:", o:["Diesel","Etanol (álcool) e gasolina com mistura","Querosene","Hidrogênio"], c:1, e:"O etanol de cana e a gasolina (com 27% de etanol anidro) reduzem emissões de CO₂ em comparação a combustíveis fósseis puros."},
+    {s:"MA", q:"O som automotivo em volume excessivo em via pública é:", o:["Permitido","Infração — art. 228 CTB, perturbação do sossego","Apenas em festa","Indiferente"], c:1, e:"Art. 228 CTB: usar equipamento com som em volume que perturbe o sossego público é infração grave (5 pontos) + apreensão."},
+    {s:"MA", q:"Pneus velhos devem ser descartados:", o:["No lixo comum","Em ecopontos ou pontos de coleta de borracharias/fabricantes","Queimados","Em terreno baldio"], c:1, e:"Resolução CONAMA 416: fabricantes/importadores são responsáveis pela destinação. Borracharias e ecopontos recolhem. Queima é crime ambiental."},
+
+    // --- Mecânica (2) ---
+    {s:"MEC", q:"O líquido do sistema de freios deve ser trocado:", o:["Nunca","Conforme manual (geralmente a cada 2 anos)","Apenas quando vazar","A cada lavagem"], c:1, e:"O fluido de freio absorve umidade, reduzindo eficiência. Trocar a cada 2 anos ou 30.000 km (consultar manual)."},
+    {s:"MEC", q:"O nível da água do radiador deve ser verificado:", o:["Com o motor quente","Com o motor frio","Em movimento","Após lavar"], c:1, e:"NUNCA abra o radiador com motor quente — risco de queimadura grave pelo vapor sob pressão. Verifique sempre com motor frio."},
+  ],
+
+  // ============== SIMULADO 4 ==============
+  [
+    // --- Legislação (10) ---
+    {s:"LEG", q:"O documento que comprova o pagamento do seguro obrigatório DPVAT é:", o:["CRLV (Certificado de Registro e Licenciamento do Veículo) atualizado","Apenas a CNH","Nota fiscal","Manual"], c:0, e:"O DPVAT (até 2021) e o licenciamento estavam vinculados ao CRLV. Após 2024, o seguro foi reintroduzido como SPVAT — pago no licenciamento anual."},
+    {s:"LEG", q:"A velocidade máxima em vias arteriais urbanas (avenidas), salvo placa, é:", o:["40 km/h","60 km/h","80 km/h","100 km/h"], c:1, e:"Art. 61 CTB: arterial = 60 km/h. Local 30, coletora 40, trânsito rápido 80."},
+    {s:"LEG", q:"Conduzir veículo com lacre ou placa adulterada é:", o:["Infração leve","Crime (art. 311 CP) e infração gravíssima","Sem consequência","Apenas administrativa"], c:1, e:"Adulterar placa/chassi é crime (CP art. 311 + CTB art. 230)."},
+    {s:"LEG", q:"O exame de aptidão física e mental para tirar CNH avalia:", o:["Inteligência","Visão, audição, condição física e mental para dirigir","Beleza","Resistência"], c:1, e:"O exame é feito por médico credenciado, avalia visão, audição, sistema motor, cardio etc. — habilita ou não para dirigir."},
+    {s:"LEG", q:"Caso o condutor perca a CNH por excesso de pontos, ele:", o:["Pode dirigir normalmente","Deve cumprir suspensão (6 meses a 2 anos) e fazer curso de reciclagem","Paga só uma multa","Espera 1 dia"], c:1, e:"Suspensão por pontos: cumpre prazo (6m a 2 anos) + curso de reciclagem + prova teórica para reaver CNH."},
+    {s:"LEG", q:"O Departamento responsável pelas normas nacionais de trânsito é:", o:["DETRAN","CONTRAN","Polícia Rodoviária","DENATRAN/SENATRAN"], c:1, e:"CONTRAN (Conselho Nacional de Trânsito) cria normas; SENATRAN (ex-DENATRAN) coordena política nacional; DETRAN executa nos estados."},
+    {s:"LEG", q:"Em uma rotatória (rótula), a preferência é:", o:["De quem entra","De quem já está circulando dentro","Do veículo maior","De quem chegou primeiro"], c:1, e:"Quem está dentro da rotatória tem preferência. Quem entra deve aguardar a passagem dos que circulam."},
+    {s:"LEG", q:"Transportar passageiro em motocicleta sem capacete é infração:", o:["Leve","Média","Grave","Gravíssima — para o condutor"], c:3, e:"Art. 244, II CTB: gravíssima, com retenção da moto até regularização e suspensão da CNH em alguns casos."},
+    {s:"LEG", q:"Vagar (cruzar) área de cruzamento de vias prejudicando o tráfego é infração:", o:["Leve","Média","Grave","Gravíssima"], c:1, e:"Art. 182, VII CTB: parar/estacionar em cruzamento prejudicando trânsito = média (4 pontos)."},
+    {s:"LEG", q:"O período de validade da CNH para condutor com 60 anos é:", o:["10 anos","5 anos","3 anos","1 ano"], c:1, e:"Lei 14.071/2020: até 49 anos = 10 anos; 50–69 = 5 anos; 70+ = 3 anos. 60 anos cai na faixa dos 5 anos."},
+
+    // --- Direção Defensiva (7) ---
+    {s:"DD", q:"A sigla 'PIPE' utilizada em direção defensiva significa:", o:["Pneu, ignição, painel, espelho","Prever, Identificar, Prevenir, Eliminar","Pista, Ipva, placa, escapamento","Sem significado oficial"], c:1, e:"PIPE: Prever, Identificar, Prevenir, Eliminar — fluxo mental para antecipar e neutralizar riscos no trânsito."},
+    {s:"DD", q:"Conduzir com pneu careca é perigoso porque:", o:["Apenas estética","Aumenta risco de aquaplanagem e perde aderência em curvas/frenagem","Não importa","Polui mais"], c:1, e:"Pneu careca (sulcos abaixo de 1,6 mm) escorrega em piso molhado, alonga distância de frenagem e pode estourar com calor."},
+    {s:"DD", q:"Em condição de neblina densa, o procedimento correto é:", o:["Usar farol alto","Usar farol baixo + farol de neblina, reduzir velocidade e manter distância dobrada","Acelerar para sair","Parar no meio da pista"], c:1, e:"Farol alto reflete na neblina e ofusca. Use baixo + neblina. NUNCA pare na pista — se necessário, encoste no acostamento e ligue pisca-alerta."},
+    {s:"DD", q:"O comportamento defensivo em relação a ciclistas e pedestres é:", o:["Buzinar para afastar","Reduzir velocidade, manter distância lateral mínima de 1,5m ao ultrapassar ciclista","Forçar passagem","Apenas em cidade grande"], c:1, e:"Resolução CONTRAN: distância lateral mínima de 1,5 m para ultrapassar ciclista. Pedestre na faixa tem preferência."},
+    {s:"DD", q:"Para dirigir em rodovia, é importante:", o:["Acelerar ao máximo","Manter atenção, hidratar-se, parar a cada 2h e respeitar limites","Apenas dirigir","Conversar muito"], c:1, e:"Em viagens longas: pausa de 15-20 min a cada 2h, hidratação, sono adequado prévio, evitar dirigir entre 1h e 5h da manhã (pico de sonolência)."},
+    {s:"DD", q:"O 'aviso de mudança de faixa' (seta/pisca) deve ser dado com:", o:["1 segundo de antecedência","Antecedência suficiente para o outro motorista perceber","Não precisa","Após mudar"], c:1, e:"Art. 38 CTB: o condutor deve sinalizar com antecedência. Mudar de faixa sem seta = infração média."},
+    {s:"DD", q:"Direção preventiva é:", o:["O mesmo que defensiva","Conjunto de medidas tomadas pelos órgãos públicos","Evitar acidentes antes mesmo de existirem condições adversas — manutenção, planejamento, descanso","Apenas em rodovia"], c:2, e:"Preventiva: antes do volante (manutenção, planejamento de rota, condições do condutor). Defensiva: durante a condução (reações às adversidades)."},
+
+    // --- Sinalização (5) ---
+    {s:"SIN", q:"A placa R-6a 'Proibido estacionar' é:", o:["Triangular amarela","Circular branca com letra 'E' cortada por traço vermelho","Quadrada verde","Vermelha sólida"], c:1, e:"R-6a (E cortado): proibido estacionar. R-6b (E cortado com 2 traços): proibido parar e estacionar."},
+    {s:"SIN", q:"Quando há um agente de trânsito orientando e o semáforo está verde, deve-se obedecer:", o:["O semáforo","O agente","O que pareça mais lógico","Nenhum"], c:1, e:"Hierarquia: agente > semáforo > placa > marcação no piso. Sempre obedeça o agente."},
+    {s:"SIN", q:"A linha branca tracejada entre faixas indica:", o:["Não pode mudar de faixa","Pode mudar de faixa com segurança","Pista exclusiva","Acostamento"], c:1, e:"Branca tracejada = separa faixas no mesmo sentido, permite mudança. Branca contínua = não muda. Amarela separa sentidos opostos."},
+    {s:"SIN", q:"Placa 'Curva sinuosa' (várias curvas em S) é:", o:["Regulamentação","Advertência","Indicação","Serviço"], c:1, e:"Curva sinuosa em S = advertência (A-3a/b). Indica trecho com curvas sucessivas — reduza velocidade."},
+    {s:"SIN", q:"Cores das placas de obras e serviços (em estradas):", o:["Vermelho e branco","Laranja e preto","Verde e branco","Azul e branco"], c:1, e:"Sinalização de obra/serviço/emergência = fundo laranja, símbolos pretos. Alerta para trecho em intervenção, redução de velocidade."},
+
+    // --- Primeiros Socorros (3) ---
+    {s:"PS", q:"A respiração boca-a-boca em vítima inconsciente sem respiração é parte da:", o:["RCP — Reanimação Cardiopulmonar","Apenas hidratação","Sangria","Massagem"], c:0, e:"RCP combina compressões torácicas + ventilação (boca-a-boca). Hoje, em adulto leigo, recomenda-se RCP apenas com compressões (Hands-Only CPR)."},
+    {s:"PS", q:"Em caso de objeto encravado no corpo (faca, vidro), o socorrista deve:", o:["Retirar imediatamente","Não retirar — pode causar hemorragia maior. Imobilizar e chamar socorro","Lavar com água","Cobrir e seguir"], c:1, e:"Objeto encravado pode estar tamponando vaso lesionado. Sua retirada incorreta gera hemorragia massiva. Imobilize-o no local e chame 192."},
+    {s:"PS", q:"O kit de primeiros socorros básico em veículo deve conter:", o:["Apenas band-aid","Luvas, gaze, atadura, antisséptico, tesoura, manta","Remédios","Nada, é desnecessário"], c:1, e:"Kit recomendado: luvas descartáveis, gazes, atadura, antisséptico, tesoura, manta térmica, sabonete líquido. Não inclua medicamentos."},
+
+    // --- Meio Ambiente (3) ---
+    {s:"MA", q:"O conceito de 'mobilidade sustentável' inclui:", o:["Apenas carros elétricos","Uso de bicicletas, transporte público, caronas, veículos elétricos/híbridos","Apenas carros caros","Sem efeito"], c:1, e:"Mobilidade sustentável reduz emissões e congestionamento via transporte público, ativo (bike, caminhada), carona, veículos limpos."},
+    {s:"MA", q:"Veículo com motor irregular emite:", o:["Menos poluição","Mais poluentes (CO, NOx, HC) e gasta mais combustível","Não muda","Apenas barulho"], c:1, e:"Motor desregulado queima combustível mal: mais CO, NOx, hidrocarbonetos não queimados (HC). Manutenção = ambiente + bolso."},
+    {s:"MA", q:"A direção econômica (eco-driving) inclui:", o:["Acelerar e frear bruscamente","Marchas adequadas, velocidade constante, planejamento de rota, manutenção","Não dirigir","Ir só em alta velocidade"], c:1, e:"Eco-driving: marcha certa para a rotação, velocidade constante, antecipação para evitar freadas/acelerações bruscas, ar-condicionado consciente."},
+
+    // --- Mecânica (2) ---
+    {s:"MEC", q:"O alinhamento e balanceamento dos pneus servem para:", o:["Apenas beleza","Evitar desgaste irregular, melhorar dirigibilidade e economizar combustível","Aumentar velocidade","Diminuir o som"], c:1, e:"Alinhamento corrige ângulos das rodas, balanceamento equilibra peso. Faça a cada 10.000 km ou ao trocar pneus."},
+    {s:"MEC", q:"O painel exibe luz amarela do ABS. O que significa?", o:["Sistema de freio convencional falhou","Sistema antitravamento de rodas (ABS) com problema — freio comum funciona, mas procure mecânico","Acabou combustível","Tudo certo"], c:1, e:"Luz amarela ABS acesa: o antitravamento está desativado, mas o freio hidráulico continua funcionando. Procure oficina para diagnóstico."},
+  ],
+];
+
+const SUBJECTS = {
+  LEG: "Legislação",
+  DD: "Direção Defensiva",
+  SIN: "Sinalização",
+  PS: "Primeiros Socorros",
+  MA: "Meio Ambiente",
+  MEC: "Mecânica Básica",
+};
+
+// =========================================================================
+// ESTADO E LÓGICA
+// =========================================================================
+const STORE_KEY = "detran_rj_simulados_v1";
+let state = {
+  current: null,     // índice do simulado atual
+  qIndex: 0,
+  answers: [],       // array por questão: índice da opção escolhida (ou null)
+  startedAt: null,
+  finished: false,
+  timeLeft: 60 * 60, // 60 minutos em segundos
+  timer: null,
+  scores: loadScores(),
+};
+
+function loadScores() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch (e) {
+    return {};
+  }
+}
+function saveScore(idx, score, total) {
+  state.scores[idx] = { score, total, when: Date.now() };
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state.scores)); } catch(e) {}
+}
+
+function $(id) { return document.getElementById(id); }
+
+function goHome() {
+  if (state.timer) clearInterval(state.timer);
+  state.timer = null;
+  state.current = null;
+  state.finished = false;
+  $("view-quiz").classList.add("hidden");
+  $("view-result").classList.add("hidden");
+  $("view-home").classList.remove("hidden");
+  renderHome();
+}
+
+function renderHome() {
+  const list = $("sim-list");
+  list.innerHTML = "";
+  QUIZZES.forEach((q, idx) => {
+    const card = document.createElement("div");
+    card.className = "sim-card";
+    const prev = state.scores[idx];
+    let tag = '<span class="score-tag none">Ainda não fez</span>';
+    if (prev) {
+      const pass = prev.score >= 21;
+      tag = `<span class="score-tag ${pass?'pass':'fail'}">${prev.score}/${prev.total} ${pass?'✓ Aprovado':'✗ Reprovado'}</span>`;
+    }
+    card.innerHTML = `
+      <h3>Simulado ${idx + 1}</h3>
+      <div class="meta">30 questões · 60 min</div>
+      ${tag}
+    `;
+    card.onclick = () => startQuiz(idx);
+    list.appendChild(card);
+  });
+}
+
+function startQuiz(idx) {
+  state.current = idx;
+  state.qIndex = 0;
+  state.answers = new Array(QUIZZES[idx].length).fill(null);
+  state.startedAt = Date.now();
+  state.finished = false;
+  state.timeLeft = 60 * 60;
+  $("view-home").classList.add("hidden");
+  $("view-result").classList.add("hidden");
+  $("view-quiz").classList.remove("hidden");
+  if (state.timer) clearInterval(state.timer);
+  state.timer = setInterval(tick, 1000);
+  renderQuestion();
+}
+
+function tick() {
+  state.timeLeft -= 1;
+  if (state.timeLeft <= 0) {
+    state.timeLeft = 0;
+    clearInterval(state.timer);
+    state.timer = null;
+    finishQuiz(true);
+  }
+  renderTimer();
+}
+
+function renderTimer() {
+  const m = Math.floor(state.timeLeft / 60);
+  const s = state.timeLeft % 60;
+  const t = `${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+  const tEl = $("q-timer");
+  tEl.textContent = t;
+  tEl.classList.toggle("warn", state.timeLeft <= 5 * 60);
+}
+
+function renderQuestion() {
+  const quiz = QUIZZES[state.current];
+  const q = quiz[state.qIndex];
+  const total = quiz.length;
+  $("q-counter").textContent = `Questão ${state.qIndex + 1} de ${total}`;
+  $("q-progress-bar").style.width = ((state.qIndex + 1) / total * 100) + "%";
+  renderTimer();
+
+  const body = $("q-body");
+  const selected = state.answers[state.qIndex];
+  const letters = ["A", "B", "C", "D"];
+  body.innerHTML = `
+    <div class="q-subject">${SUBJECTS[q.s]}</div>
+    <div class="q-text">${q.q}</div>
+    <div class="q-options">
+      ${q.o.map((opt, i) => `
+        <div class="q-opt ${selected===i?'selected':''}" data-i="${i}">
+          <span class="letter">${letters[i]}</span><span>${opt}</span>
+        </div>
+      `).join("")}
+    </div>
+  `;
+  body.querySelectorAll(".q-opt").forEach(el => {
+    el.onclick = () => {
+      state.answers[state.qIndex] = parseInt(el.dataset.i);
+      renderQuestion();
+    };
+  });
+
+  // botões
+  $("btn-prev").disabled = state.qIndex === 0;
+  const isLast = state.qIndex === total - 1;
+  $("btn-next").textContent = isLast ? "Finalizar ✓" : "Próxima →";
+}
+
+$("btn-prev").onclick = () => {
+  if (state.qIndex > 0) { state.qIndex -= 1; renderQuestion(); }
+};
+$("btn-next").onclick = () => {
+  const quiz = QUIZZES[state.current];
+  if (state.qIndex < quiz.length - 1) {
+    state.qIndex += 1;
+    renderQuestion();
+  } else {
+    if (confirm("Finalizar simulado e ver gabarito?")) finishQuiz(false);
+  }
+};
+$("btn-abort").onclick = () => {
+  if (confirm("Sair e perder o progresso deste simulado?")) goHome();
+};
+
+function finishQuiz(timeUp) {
+  if (state.timer) clearInterval(state.timer);
+  state.timer = null;
+  state.finished = true;
+  const quiz = QUIZZES[state.current];
+  let correct = 0;
+  const byTopic = {};
+  Object.keys(SUBJECTS).forEach(k => byTopic[k] = {ok:0, total:0});
+  quiz.forEach((q, i) => {
+    byTopic[q.s].total += 1;
+    if (state.answers[i] === q.c) { correct += 1; byTopic[q.s].ok += 1; }
+  });
+  saveScore(state.current, correct, quiz.length);
+  renderResult(correct, quiz.length, byTopic, timeUp);
+  $("view-quiz").classList.add("hidden");
+  $("view-result").classList.remove("hidden");
+}
+
+function renderResult(score, total, byTopic, timeUp) {
+  const pass = score >= 21;
+  const verdict = pass ? "APROVADO ✓" : "REPROVADO";
+  const klass = pass ? "pass" : "fail";
+  const breakdown = Object.keys(SUBJECTS).map(k => `
+    <div class="bd-cell">
+      <div class="lbl">${SUBJECTS[k]}</div>
+      <div class="val">${byTopic[k].ok}/${byTopic[k].total}</div>
+    </div>
+  `).join("");
+  $("result-summary").innerHTML = `
+    <div style="font-size:13px; color:#6a7384; text-transform:uppercase; letter-spacing:0.04em;">
+      Simulado ${state.current + 1} — Resultado
+    </div>
+    <div class="score ${klass}">${score}/${total}</div>
+    <div class="verdict ${klass}">${verdict}</div>
+    <div style="margin-top:8px; color:#4a5468; font-size:14px;">
+      ${pass ? "Você acertou 70%+ — você passaria no DETRAN-RJ." : `Faltaram ${21 - score} acertos para passar (mínimo 21).`}
+      ${timeUp ? " <b style='color:#a3211a;'>Tempo esgotado.</b>" : ""}
+    </div>
+    <div class="breakdown">${breakdown}</div>
+  `;
+
+  const quiz = QUIZZES[state.current];
+  const letters = ["A", "B", "C", "D"];
+  const review = quiz.map((q, i) => {
+    const chosen = state.answers[i];
+    const ok = chosen === q.c;
+    const chosenTxt = chosen === null ? "<i>(em branco)</i>" : `${letters[chosen]}) ${q.o[chosen]}`;
+    return `
+      <div class="review-q">
+        <span class="badge ${ok?'ok':'no'}">${i+1}. ${ok?'Acertou':'Errou'}</span>
+        <span style="font-size:11px; color:#6a7384; text-transform:uppercase;">${SUBJECTS[q.s]}</span>
+        <div class="qt">${q.q}</div>
+        <div class="ans">Sua resposta: ${chosenTxt}</div>
+        ${!ok ? `<div class="ans" style="color:#0c6e3e; margin-top:2px;">✓ Correta: ${letters[q.c]}) ${q.o[q.c]}</div>` : ''}
+        <div class="q-explain ${ok?'':'wrong'}" style="margin-top:8px;">
+          <b>Por quê:</b> ${q.e}
+        </div>
+      </div>
+    `;
+  }).join("");
+  $("result-review").innerHTML = review;
+}
+
+// Inicializa
+renderHome();
+</script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DETRAN-RJ Treino">
+<meta name="theme-color" content="#0a3d62">
+<meta name="format-detection" content="telephone=no">
+<meta name="description" content="Prepare-se para a prova teórica do DETRAN-RJ — 4 simulados completos e 90 flashcards de estudo, gratuitos, offline e otimizados para celular.">
+<meta property="og:title" content="DETRAN-RJ Treino — Simulados + Flashcards grátis">
+<meta property="og:description" content="4 simulados de 30 questões cada (cronômetro de 60min) + 90 flashcards cobrindo todos os temas da prova teórica.">
+<meta property="og:type" content="website">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230a3d62'/%3E%3Ctext x='90' y='118' font-size='80' text-anchor='middle' fill='white' font-family='Arial' font-weight='800'%3EDR%3C/text%3E%3C/svg%3E">
+<title>DETRAN-RJ Treino — Simulados + Flashcards</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { overscroll-behavior-y: contain; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: linear-gradient(180deg, #f3f5f9 0%, #e7ecf3 100%);
+  color: #1d2433;
+  line-height: 1.5;
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  min-height: -webkit-fill-available;
+}
+.wrap {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: max(32px, env(safe-area-inset-top)) 20px max(60px, env(safe-area-inset-bottom));
+}
+.hero {
+  text-align: center;
+  margin-bottom: 30px;
+}
+.hero .badge {
+  display: inline-block;
+  background: #fff5e0;
+  color: #8b5a00;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 5px 12px;
+  border-radius: 20px;
+  margin-bottom: 14px;
+}
+.hero h1 {
+  font-size: 28px;
+  margin: 0 0 8px;
+  letter-spacing: -0.02em;
+  color: #0a3d62;
+}
+.hero p {
+  font-size: 16px;
+  color: #4a5468;
+  margin: 0;
+  max-width: 480px;
+  margin: 0 auto;
+}
+.cards {
+  display: grid;
+  gap: 16px;
+  margin: 28px 0;
+}
+.app-card {
+  background: #fff;
+  border: 1px solid #e3e7ef;
+  border-radius: 16px;
+  padding: 22px;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  transition: all 0.18s;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  -webkit-tap-highlight-color: transparent;
+}
+.app-card:active { transform: scale(0.98); }
+.app-card.simulados { border-top: 4px solid #0a3d62; }
+.app-card.flashcards { border-top: 4px solid #6a1b9a; }
+.app-card .ico {
+  font-size: 38px;
+  margin-bottom: 8px;
+  display: block;
+}
+.app-card h2 {
+  margin: 0 0 6px;
+  font-size: 20px;
+  letter-spacing: -0.01em;
+}
+.app-card.simulados h2 { color: #0a3d62; }
+.app-card.flashcards h2 { color: #6a1b9a; }
+.app-card p {
+  margin: 0 0 14px;
+  font-size: 14px;
+  color: #4a5468;
+}
+.app-card .features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.app-card .feat {
+  font-size: 11px;
+  background: #eef1f6;
+  color: #4a5468;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+.app-card .cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #0a3d62;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 12px 18px;
+  border-radius: 8px;
+  min-height: 44px;
+}
+.app-card.flashcards .cta { background: #6a1b9a; }
+.info {
+  background: #fff;
+  border-radius: 14px;
+  padding: 18px;
+  font-size: 13.5px;
+  color: #4a5468;
+  border: 1px solid #e3e7ef;
+}
+.info b { color: #0a3d62; }
+.footer {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 12px;
+  color: #9aa3b2;
+}
+@media (max-width: 480px) {
+  .wrap { padding: 28px 16px 50px; }
+  .hero h1 { font-size: 24px; }
+  .app-card { padding: 18px; }
+  .app-card h2 { font-size: 18px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="badge">Treino grátis · sem cadastro</span>
+    <h1>DETRAN-RJ Treino</h1>
+    <p>Tudo o que você precisa pra passar de primeira na prova teórica do DETRAN do Rio de Janeiro.</p>
+  </div>
+
+  <div class="cards">
+    <a href="simulados.html" class="app-card simulados">
+      <span class="ico">📝</span>
+      <h2>4 Simulados completos</h2>
+      <p>30 questões por prova · cronômetro de 60 min · gabarito comentado com referência ao CTB.</p>
+      <div class="features">
+        <span class="feat">120 questões</span>
+        <span class="feat">cronômetro</span>
+        <span class="feat">gabarito comentado</span>
+        <span class="feat">desempenho por matéria</span>
+      </div>
+      <span class="cta">Começar simulado →</span>
+    </a>
+
+    <a href="flashcards.html" class="app-card flashcards">
+      <span class="ico">🎴</span>
+      <h2>90 Flashcards de estudo</h2>
+      <p>Memorize regras, placas, infrações e procedimentos. Toque pra virar, deslize pra próximo.</p>
+      <div class="features">
+        <span class="feat">90 cards</span>
+        <span class="feat">6 matérias</span>
+        <span class="feat">placas em SVG</span>
+        <span class="feat">já sei / não sei</span>
+      </div>
+      <span class="cta">Estudar com cards →</span>
+    </a>
+  </div>
+
+  <div class="info">
+    <b>Como funciona a prova oficial:</b> 30 questões em 60 minutos, é preciso acertar 21 (70%) para ser aprovado. Distribuição: 10 Legislação, 7 Direção Defensiva, 5 Sinalização, 3 Primeiros Socorros, 3 Meio Ambiente, 2 Mecânica.
+    <br><br>
+    <b>Dica:</b> faça os 4 simulados em ordem, revise os erros nos flashcards, repita. Seu progresso fica salvo no celular.
+  </div>
+
+  <div class="footer">
+    Banco de questões baseado no CTB e em simulados públicos do DETRAN-RJ.
+  </div>
+</div>
+</body>
+</html>

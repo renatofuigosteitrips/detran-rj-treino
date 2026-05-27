@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Flashcards DETRAN-RJ">
+<meta name="theme-color" content="#6a1b9a">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%236a1b9a'/%3E%3Ctext x='90' y='118' font-size='90' text-anchor='middle' fill='white' font-family='Arial' font-weight='800'%3EF%3C/text%3E%3C/svg%3E">
+<title>Flashcards DETRAN-RJ — estudo completo</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { overscroll-behavior-y: contain; }
+button, .chip, .card-3d, .face { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; touch-action: manipulation; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  background: #f3f5f9;
+  color: #1d2433;
+  line-height: 1.5;
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 760px; margin: 0 auto; padding: max(24px, env(safe-area-inset-top)) 18px max(100px, env(safe-area-inset-bottom)); }
+header.app {
+  background: linear-gradient(135deg, #6a1b9a 0%, #8e24aa 100%);
+  color: #fff;
+  padding: 26px 22px;
+  border-radius: 14px;
+  margin-bottom: 22px;
+  box-shadow: 0 2px 8px rgba(106,27,154,0.18);
+}
+header.app h1 { margin: 0 0 6px; font-size: 21px; letter-spacing: -0.02em; }
+header.app p { margin: 0; opacity: 0.94; font-size: 13.5px; }
+
+.controls {
+  background: #fff;
+  border: 1px solid #e3e7ef;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  background: #eef1f6;
+  color: #4a5468;
+  border: 0;
+  transition: all 0.15s;
+  min-height: 38px;
+  -webkit-appearance: none;
+}
+.chip:hover { background: #dde3ec; }
+.chip.active { background: #6a1b9a; color: #fff; }
+.chip .count { font-size: 11px; opacity: 0.7; }
+.chip.active .count { opacity: 0.95; }
+
+.progress-bar {
+  flex: 1;
+  min-width: 120px;
+  margin-left: auto;
+  height: 6px;
+  background: #eef1f6;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.progress-bar > div {
+  height: 100%;
+  background: linear-gradient(90deg, #6a1b9a, #ce93d8);
+  transition: width 0.3s;
+}
+.progress-label {
+  font-size: 12px;
+  color: #6a7384;
+  font-weight: 600;
+}
+
+.card-stage {
+  perspective: 1500px;
+  margin: 18px 0;
+}
+.card-3d {
+  position: relative;
+  width: 100%;
+  min-height: 320px;
+  transition: transform 0.55s cubic-bezier(.34,1.4,.6,1);
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+.card-3d.flipped { transform: rotateY(180deg); }
+.face {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  padding: 26px 22px;
+  background: #fff;
+  border: 1px solid #e3e7ef;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.face.back {
+  transform: rotateY(180deg);
+  background: linear-gradient(180deg, #fff 0%, #faf5ff 100%);
+}
+.face .subject-pill {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: #f3e7ff;
+  color: #6a1b9a;
+  padding: 4px 11px;
+  border-radius: 20px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+.face .question {
+  font-size: 19px;
+  font-weight: 600;
+  color: #1d2433;
+  line-height: 1.35;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+.face .answer {
+  font-size: 15px;
+  color: #2d3a4d;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.face .answer b { color: #6a1b9a; }
+.face .flip-hint {
+  font-size: 11px;
+  color: #9aa3b2;
+  text-align: center;
+  margin-top: 16px;
+}
+.svg-illustration {
+  display: flex;
+  justify-content: center;
+  margin: 12px 0;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.btn {
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  border: 0;
+  cursor: pointer;
+  transition: all 0.15s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px; /* alvo de toque iOS */
+  -webkit-appearance: none;
+}
+.btn.primary { background: #6a1b9a; color: #fff; }
+.btn.primary:hover { background: #7d2eb5; }
+.btn.ghost { background: #eef1f6; color: #1d2433; }
+.btn.ghost:hover { background: #dde3ec; }
+.btn.success { background: #d4f5e0; color: #0c6e3e; }
+.btn.success:hover { background: #b8eccd; }
+.btn.warning { background: #fde2e2; color: #a3211a; }
+.btn.warning:hover { background: #f9c8c8; }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.counter {
+  font-weight: 700;
+  color: #6a1b9a;
+  font-size: 14px;
+}
+
+.stats-row {
+  background: #fff;
+  border: 1px solid #e3e7ef;
+  border-radius: 12px;
+  padding: 14px 18px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+.stat-cell .v { font-size: 22px; font-weight: 800; color: #1d2433; }
+.stat-cell .l { font-size: 11px; color: #6a7384; text-transform: uppercase; letter-spacing: 0.04em; }
+.stat-cell.know .v { color: #0c6e3e; }
+.stat-cell.unknown .v { color: #a3211a; }
+
+.tips {
+  background: #fff;
+  border: 1px solid #e3e7ef;
+  border-radius: 12px;
+  padding: 16px;
+  font-size: 13px;
+  color: #4a5468;
+  margin-top: 14px;
+}
+.tips b { color: #6a1b9a; }
+
+@media (max-width: 600px) {
+  .wrap { padding: 14px 12px 60px; }
+  header.app { padding: 22px 16px; }
+  header.app h1 { font-size: 18px; }
+  .face .question { font-size: 17px; }
+  .controls { padding: 12px; }
+  .chip { padding: 6px 11px; font-size: 12px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="app">
+    <h1>Flashcards DETRAN-RJ — estudo completo</h1>
+    <p>Memorize regras, placas, infrações e procedimentos cobrados na prova teórica. Toque no card para virar.</p>
+  </header>
+
+  <div class="controls">
+    <button class="chip active" data-filter="all">Todos <span class="count" id="cnt-all"></span></button>
+    <button class="chip" data-filter="LEG">Legislação <span class="count" id="cnt-LEG"></span></button>
+    <button class="chip" data-filter="SIN">Sinalização <span class="count" id="cnt-SIN"></span></button>
+    <button class="chip" data-filter="DD">Direção Defensiva <span class="count" id="cnt-DD"></span></button>
+    <button class="chip" data-filter="PS">Primeiros Socorros <span class="count" id="cnt-PS"></span></button>
+    <button class="chip" data-filter="MA">Meio Ambiente <span class="count" id="cnt-MA"></span></button>
+    <button class="chip" data-filter="MEC">Mecânica <span class="count" id="cnt-MEC"></span></button>
+    <button class="chip" data-filter="hard" id="chip-hard">Só os que ainda não sei <span class="count" id="cnt-hard"></span></button>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-cell know"><div class="v" id="stat-know">0</div><div class="l">Já sei</div></div>
+    <div class="stat-cell"><div class="v" id="stat-progress">0%</div><div class="l">Progresso</div></div>
+    <div class="stat-cell unknown"><div class="v" id="stat-unknown">0</div><div class="l">Ainda não sei</div></div>
+  </div>
+
+  <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+    <span class="counter" id="card-counter">Card 1 / 1</span>
+    <div class="progress-bar"><div id="filter-progress"></div></div>
+    <span class="progress-label" id="filter-progress-pct">0%</span>
+  </div>
+
+  <div class="card-stage">
+    <div class="card-3d" id="card">
+      <div class="face front">
+        <span class="subject-pill" id="card-subject">LEG</span>
+        <div class="question" id="card-question"></div>
+        <div class="flip-hint">Toque ou clique para virar</div>
+      </div>
+      <div class="face back">
+        <span class="subject-pill" id="card-subject-back">LEG</span>
+        <div class="answer" id="card-answer"></div>
+        <div class="flip-hint">Toque para voltar</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn ghost" id="btn-prev">← Anterior</button>
+    <div style="display:flex; gap:8px;">
+      <button class="btn warning" id="btn-unknown">✗ Não sei</button>
+      <button class="btn success" id="btn-known">✓ Já sei</button>
+    </div>
+    <button class="btn primary" id="btn-next">Próximo →</button>
+  </div>
+
+  <div class="tips">
+    <b>Dica de uso:</b> percorra todos os cards uma vez classificando "já sei" / "não sei". Depois filtre por <b>"Só os que ainda não sei"</b> e revise só esses até dominar. A barra de progresso e os contadores ficam salvos no navegador.
+  </div>
+</div>
+
+<script>
+// =========================================================================
+// SVG helpers — placas de trânsito ilustradas
+// =========================================================================
+const SVG = {
+  pare: `<svg width="120" height="120" viewBox="0 0 120 120"><polygon points="35,5 85,5 115,35 115,85 85,115 35,115 5,85 5,35" fill="#d32f2f" stroke="#fff" stroke-width="3"/><text x="60" y="72" text-anchor="middle" fill="#fff" font-size="32" font-weight="800" font-family="Arial">PARE</text></svg>`,
+  preferencia: `<svg width="120" height="120" viewBox="0 0 120 120"><polygon points="60,110 10,15 110,15" fill="#fff" stroke="#d32f2f" stroke-width="6"/><text x="60" y="55" text-anchor="middle" fill="#000" font-size="11" font-weight="700">DÊ A</text><text x="60" y="72" text-anchor="middle" fill="#000" font-size="11" font-weight="700">PREFERÊNCIA</text></svg>`,
+  proibidoEstacionar: `<svg width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#1565c0" stroke="#d32f2f" stroke-width="6"/><text x="50" y="62" text-anchor="middle" fill="#fff" font-size="42" font-weight="800" font-family="Arial">E</text><line x1="18" y1="82" x2="82" y2="18" stroke="#d32f2f" stroke-width="6"/></svg>`,
+  velocidade60: `<svg width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#fff" stroke="#d32f2f" stroke-width="7"/><text x="50" y="62" text-anchor="middle" fill="#000" font-size="32" font-weight="800" font-family="Arial">60</text></svg>`,
+  curvaAcentuada: `<svg width="110" height="110" viewBox="0 0 110 110"><polygon points="55,8 102,55 55,102 8,55" fill="#fbc02d" stroke="#000" stroke-width="3"/><path d="M 40 80 Q 30 50 70 35 L 65 30 M 70 35 L 73 42" stroke="#000" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  cruzamento: `<svg width="110" height="110" viewBox="0 0 110 110"><polygon points="55,8 102,55 55,102 8,55" fill="#fbc02d" stroke="#000" stroke-width="3"/><line x1="55" y1="30" x2="55" y2="80" stroke="#000" stroke-width="4"/><line x1="30" y1="55" x2="80" y2="55" stroke="#000" stroke-width="4"/></svg>`,
+  indicacaoHosp: `<svg width="120" height="80" viewBox="0 0 120 80"><rect x="3" y="3" width="114" height="74" fill="#1565c0" stroke="#fff" stroke-width="2"/><rect x="40" y="20" width="40" height="40" fill="#fff"/><rect x="55" y="25" width="10" height="30" fill="#d32f2f"/><rect x="45" y="35" width="30" height="10" fill="#d32f2f"/></svg>`,
+  obras: `<svg width="110" height="110" viewBox="0 0 110 110"><polygon points="55,8 102,55 55,102 8,55" fill="#ff9800" stroke="#000" stroke-width="3"/><circle cx="55" cy="45" r="6" fill="#000"/><path d="M 55 51 L 55 75 M 35 75 L 75 75 M 40 65 L 70 65" stroke="#000" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`,
+};
+
+// =========================================================================
+// BANCO DE FLASHCARDS — 94 cards cobrindo todo o conteúdo
+// f = frente, b = verso, s = matéria
+// =========================================================================
+const CARDS = [
+  // === LEGISLAÇÃO (24 cards) ===
+  {s:"LEG", f:"Velocidade máxima em via local urbana", b:"<b>30 km/h</b>, salvo placa em contrário. (Art. 61 CTB)"},
+  {s:"LEG", f:"Velocidade máxima em via coletora urbana", b:"<b>40 km/h</b>, salvo placa. (Art. 61 CTB)"},
+  {s:"LEG", f:"Velocidade máxima em via arterial (avenida)", b:"<b>60 km/h</b>, salvo placa. (Art. 61 CTB)"},
+  {s:"LEG", f:"Velocidade máxima em via de trânsito rápido", b:"<b>80 km/h</b>, salvo placa. (Art. 61 CTB)"},
+  {s:"LEG", f:"Velocidade máxima de automóvel em rodovia de pista simples", b:"<b>100 km/h</b>. Pista dupla: <b>110 km/h</b>. (Art. 61 CTB)"},
+  {s:"LEG", f:"Velocidade máxima de caminhão em rodovia", b:"Pista simples <b>80 km/h</b>; pista dupla <b>90 km/h</b>. (Art. 61 CTB)"},
+  {s:"LEG", f:"Pontuação por natureza da infração", b:"Leve: <b>3 pts</b><br>Média: <b>4 pts</b><br>Grave: <b>5 pts</b><br>Gravíssima: <b>7 pts</b>"},
+  {s:"LEG", f:"Limite de pontos antes da suspensão da CNH", b:"Sem gravíssima: <b>40 pts</b><br>Com 1 gravíssima: <b>30 pts</b><br>Com 2+ gravíssimas: <b>20 pts</b><br>(Art. 261 — Lei 14.071/2020)"},
+  {s:"LEG", f:"Idade mínima para tirar a CNH", b:"<b>18 anos</b> completos. (Art. 140 CTB)"},
+  {s:"LEG", f:"Validade da Permissão para Dirigir (PPD)", b:"<b>1 ano</b>. Após esse período sem infração grave/gravíssima ou +1 média, vira CNH definitiva. (Art. 148 §3º)"},
+  {s:"LEG", f:"Validade da CNH por faixa etária", b:"Até 49 anos: <b>10 anos</b><br>50 a 69 anos: <b>5 anos</b><br>70+ anos: <b>3 anos</b>"},
+  {s:"LEG", f:"Categorias da CNH", b:"<b>A</b>: motos<br><b>B</b>: carros até 3.500 kg / 8 lugares<br><b>C</b>: carga &gt; 3.500 kg<br><b>D</b>: ônibus / coletivo<br><b>E</b>: combinações (carreta)"},
+  {s:"LEG", f:"Limite de álcool tolerado para dirigir", b:"<b>Zero</b> — qualquer dosagem é infração. Recusar o bafômetro = mesma penalidade do art. 165. (Lei Seca — Lei 12.760/2012)"},
+  {s:"LEG", f:"Dirigir alcoolizado — infração e penalidade", b:"Gravíssima x10 (R$ 2.934,70), suspensão da CNH <b>12 meses</b>, retenção do veículo. Reincidência em 12 meses: multa dobra. (Art. 165 CTB)"},
+  {s:"LEG", f:"Avançar sinal vermelho", b:"Infração <b>gravíssima</b> — 7 pontos, multa simples. (Art. 208 CTB)"},
+  {s:"LEG", f:"Ultrapassar pela direita", b:"Infração <b>gravíssima</b> (7 pts). Exceto: quando o da frente sinaliza conversão à esquerda, ou em via com 2+ faixas no mesmo sentido. (Art. 199 CTB)"},
+  {s:"LEG", f:"Falar ao celular segurando o aparelho", b:"<b>Gravíssima</b> — 7 pts, multa R$ 293,47. Viva-voz/Bluetooth é permitido. (Art. 252 + 165-B)"},
+  {s:"LEG", f:"Cinto de segurança — obrigatoriedade", b:"<b>Todos</b> os ocupantes em <b>todos</b> os bancos. Não usar = grave (5 pts). (Art. 65 CTB)"},
+  {s:"LEG", f:"Transporte de crianças até 10 anos", b:"<b>Banco de trás</b> com retenção adequada (bebê-conforto, cadeirinha, assento ou cinto, conforme idade/altura). Banco da frente proibido (salvo exceções). (Res. CONTRAN 819/2021)"},
+  {s:"LEG", f:"Capacete em motocicleta", b:"Obrigatório para <b>motociclista E passageiro</b>. Sem capacete = gravíssima + retenção da moto. (Art. 244 CTB)"},
+  {s:"LEG", f:"Preferência em cruzamento sem sinalização", b:"Quem vem pela <b>DIREITA</b> tem preferência. (Art. 29, III, 'c')"},
+  {s:"LEG", f:"Preferência em rotatória (rótula)", b:"Quem <b>já está dentro</b> da rotatória tem preferência sobre quem vai entrar."},
+  {s:"LEG", f:"Fugir após acidente sem vítima", b:"Infração <b>gravíssima</b> x5 (art. 176) + suspensão da CNH."},
+  {s:"LEG", f:"Fugir após acidente com vítima", b:"<b>Crime</b> de trânsito — art. 305 CTB. Detenção de 6 meses a 1 ano + suspensão da CNH."},
+
+  // === SINALIZAÇÃO (22 cards) ===
+  {s:"SIN", f:"Placa PARE — formato e cor", b:`Octogonal vermelha com a palavra PARE em branco. Parada total obrigatória, mesmo sem outros veículos.${SVG.pare}`, hasSvg:true},
+  {s:"SIN", f:"Placa Dê a Preferência — formato", b:`Triangular invertida, branca com orla vermelha. Reduza e ceda passagem aos veículos da via principal.${SVG.preferencia}`, hasSvg:true},
+  {s:"SIN", f:"Placas de Regulamentação (formato e cor)", b:"<b>Circulares</b>, fundo branco, orla vermelha (exceto Pare e Dê Preferência). Dão ORDEM — desobedecer é infração. Letra R no código (R-1, R-2...)."},
+  {s:"SIN", f:"Placas de Advertência (formato e cor)", b:"<b>Losango amarelo</b> com símbolos pretos. Avisam de perigo à frente. Letra A no código (A-1a, A-2b...)."},
+  {s:"SIN", f:"Placas de Indicação (formato e cor)", b:"<b>Retangulares, fundo azul ou verde</b>. Indicam locais, distâncias, atrativos, serviços. Não obrigam — informam."},
+  {s:"SIN", f:"Placas de Obras (formato e cor)", b:`<b>Losango laranja</b> com símbolos pretos. Trecho em obra/intervenção — reduza, atenção redobrada.${SVG.obras}`, hasSvg:true},
+  {s:"SIN", f:"Placa de Velocidade Máxima (R-19)", b:`Circular branca com número e orla vermelha. Limite máximo permitido — ultrapassar é infração.${SVG.velocidade60}`, hasSvg:true},
+  {s:"SIN", f:"Placa 'Proibido Estacionar' (R-6a)", b:`Circular, fundo azul, letra E branca cortada por traço vermelho.${SVG.proibidoEstacionar}`, hasSvg:true},
+  {s:"SIN", f:"Placa de curva acentuada (A-1a/A-1b)", b:`Losango amarelo com seta indicando direção da curva (esquerda ou direita).${SVG.curvaAcentuada}`, hasSvg:true},
+  {s:"SIN", f:"Placa de cruzamento (A-6)", b:`Losango amarelo com cruz preta — alerta para interseção.${SVG.cruzamento}`, hasSvg:true},
+  {s:"SIN", f:"Placa de Hospital (indicação)", b:`Retângulo azul com pictograma de cruz vermelha em quadrado branco.${SVG.indicacaoHosp}`, hasSvg:true},
+  {s:"SIN", f:"Linha amarela contínua no centro da pista", b:"<b>Proibido</b> ultrapassar e mudar de faixa. Separa sentidos opostos."},
+  {s:"SIN", f:"Linha amarela tracejada no centro", b:"<b>Permitida</b> ultrapassagem. Separa sentidos opostos."},
+  {s:"SIN", f:"Linha branca tracejada", b:"<b>Permitida</b> mudança de faixa. Separa faixas de MESMO sentido."},
+  {s:"SIN", f:"Linha branca contínua na borda da pista", b:"Delimita o acostamento. Cruzá-la só em <b>emergência</b>."},
+  {s:"SIN", f:"Linha branca contínua entre faixas", b:"<b>Proibida</b> mudança de faixa naquele trecho."},
+  {s:"SIN", f:"Hierarquia da sinalização — ordem de prioridade", b:"<b>1º Agente</b> de trânsito<br><b>2º Semáforo</b><br><b>3º Placas</b><br><b>4º Marcação</b> no pavimento<br><b>5º</b> Outras"},
+  {s:"SIN", f:"Cores do semáforo — significado", b:"<b>Verde</b>: siga<br><b>Amarelo</b>: pare se possível com segurança<br><b>Vermelho</b>: pare antes da faixa de retenção"},
+  {s:"SIN", f:"Semáforo intermitente (amarelo piscando)", b:"Atenção — siga com cautela. Significa que o semáforo está fora de operação normal; a preferência segue regras gerais (placas, sinalização horizontal, regra da direita)."},
+  {s:"SIN", f:"Sinais sonoros (apito) do agente", b:"<b>1 silvo longo</b>: pare<br><b>2 silvos curtos</b>: siga<br><b>3 silvos curtos</b>: atenção, reduza<br><b>Toques múltiplos</b>: emergência"},
+  {s:"SIN", f:"Sinais luminosos da viatura", b:"Sirene + giroflex em ambulância/bombeiros/polícia = prioridade absoluta. Dar passagem é obrigação. (Art. 29, VII)"},
+  {s:"SIN", f:"Tipos de placas de regulamentação (exemplos)", b:"R-1 Pare<br>R-2 Dê preferência<br>R-3 Sentido proibido<br>R-6 Proibido estacionar/parar<br>R-19 Velocidade máxima<br>R-25 Sentido obrigatório"},
+
+  // === DIREÇÃO DEFENSIVA (16 cards) ===
+  {s:"DD", f:"Conceito de Direção Defensiva", b:"Conduzir o veículo evitando acidentes, <b>apesar das ações erradas dos outros</b> e das condições adversas da via/clima/veículo."},
+  {s:"DD", f:"Os 5 elementos da Direção Defensiva", b:"<b>1. Conhecimento</b> (das normas)<br><b>2. Atenção</b> (constante)<br><b>3. Previsão</b> (de problemas)<br><b>4. Decisão</b> (rápida e correta)<br><b>5. Habilidade</b> (técnica de manobra)"},
+  {s:"DD", f:"As 6 condições adversas no trânsito", b:"<b>1. Via</b> (buraco, curva, piso)<br><b>2. Tempo</b> (chuva, neblina)<br><b>3. Luz</b> (noite, sol contra)<br><b>4. Trânsito</b> (engarrafamento)<br><b>5. Veículo</b> (mau estado)<br><b>6. Condutor</b> (sono, álcool, emoção)"},
+  {s:"DD", f:"Sigla PIPE em direção defensiva", b:"<b>P</b>rever · <b>I</b>dentificar · <b>P</b>revenir · <b>E</b>liminar o risco. Fluxo mental para neutralizar perigos."},
+  {s:"DD", f:"Regra dos 2 segundos", b:"Distância segura do veículo da frente: quando ele passar por um ponto fixo, você deve levar pelo menos <b>2 segundos</b> para chegar ao mesmo ponto. Em chuva: <b>4 segundos</b>."},
+  {s:"DD", f:"Distância segura lateral ao ultrapassar ciclista", b:"<b>1,5 metro</b> mínimo de distância lateral. (Resolução CONTRAN)"},
+  {s:"DD", f:"Aquaplanagem — definição e como evitar", b:"Pneu perde contato com asfalto por lâmina d'água. Evite com: <b>velocidade reduzida</b>, pneus calibrados, sulcos mínimos de 1,6mm, calçar curvas com suavidade."},
+  {s:"DD", f:"Ponto cego — definição", b:"Área lateral/diagonal que <b>não aparece nos espelhos</b>. Antes de mudar de faixa, olhe rapidamente por cima do ombro."},
+  {s:"DD", f:"Procedimento correto em curva", b:"<b>Reduza ANTES</b>, velocidade constante DURANTE, <b>acelere suave APÓS</b>. Frear dentro da curva pode causar perda de aderência."},
+  {s:"DD", f:"Descida íngreme — câmbio correto", b:"<b>Marcha reduzida</b> para usar o freio motor. Nunca em ponto morto — superaquece o freio (fading) e pode levar à perda total de freio."},
+  {s:"DD", f:"Farol baixo — quando é obrigatório", b:"Sempre à <b>noite</b>, em <b>túneis</b> (mesmo de dia), em <b>chuva/neblina</b>, em <b>rodovia de dia</b> (Lei 13.290/2016)."},
+  {s:"DD", f:"Farol alto — quando usar e cuidados", b:"Apenas em via sem outro veículo no sentido contrário, a mais de <b>150m</b>, em vias mal iluminadas. NUNCA em neblina (reflete e ofusca)."},
+  {s:"DD", f:"Como dar passagem a ambulância/bombeiros/polícia", b:"Encoste à <b>direita</b>, reduza velocidade e <b>pare se necessário</b>. Em rotatória/cruzamento, libere caminho. Obrigatório. (Art. 29, VII CTB)"},
+  {s:"DD", f:"Direção em neblina densa", b:"<b>Farol baixo + farol de neblina</b> (não alto). Reduza velocidade. <b>Dobre</b> a distância segura. Se piorar muito, encoste em local seguro fora da pista com pisca-alerta."},
+  {s:"DD", f:"Direção preventiva — diferença para defensiva", b:"<b>Preventiva</b>: antes de dirigir (manutenção, planejamento, descanso, sobriedade).<br><b>Defensiva</b>: durante a condução (reação às adversidades)."},
+  {s:"DD", f:"Sintomas e ação ao cansaço/sonolência", b:"Bocejar, pálpebras pesadas, perder atenção = <b>PARE</b>. Café ou energético não substituem sono. Em viagem longa, pause a cada 2h."},
+
+  // === PRIMEIROS SOCORROS (10 cards) ===
+  {s:"PS", f:"Sigla PAS — ordem de socorro a vítima", b:"<b>P</b>roteger (sinalizar o local com triângulo)<br><b>A</b>visar (chamar SAMU 192 / Bombeiros 193)<br><b>S</b>ocorrer (apenas com treinamento)"},
+  {s:"PS", f:"Telefones de emergência", b:"<b>192</b> SAMU (urgência médica)<br><b>193</b> Bombeiros (resgate, incêndio)<br><b>190</b> Polícia Militar<br><b>191</b> Polícia Rodoviária Federal<br><b>197</b> Polícia Civil"},
+  {s:"PS", f:"Sigla ABC do socorro", b:"<b>A</b> — Vias <b>A</b>éreas desobstruídas<br><b>B</b> — <b>B</b>reathing (verificar respiração)<br><b>C</b> — <b>C</b>irculação (verificar pulso)<br>Se ABC ausente: iniciar RCP."},
+  {s:"PS", f:"Vítima inconsciente com suspeita de fratura de coluna", b:"<b>NUNCA mexa</b> sem prancha rígida + treinamento. Mantenha imóvel, sinalize, chame 192. Mover errado pode causar paralisia permanente."},
+  {s:"PS", f:"Hemorragia externa — primeira medida", b:"<b>Compressão direta</b> sobre o ferimento com pano limpo. Torniquete só em último caso (amputação, compressão ineficaz)."},
+  {s:"PS", f:"Queimaduras — primeira medida", b:"<b>Água fria corrente</b> (não gelada) por 10-20 min. NUNCA passe manteiga, pasta, álcool. NÃO estoure bolhas. Cubra com pano limpo."},
+  {s:"PS", f:"Objeto encravado no corpo (faca, vidro)", b:"<b>NÃO RETIRE</b> — pode estar tamponando vaso lesionado. Imobilize-o no local e chame 192."},
+  {s:"PS", f:"Capacete em motociclista acidentado", b:"<b>NÃO retire</b>, salvo se obstruir respiração. Aguarde socorro especializado. Retirada incorreta = lesão cervical."},
+  {s:"PS", f:"Triagem de múltiplas vítimas — qual atender primeiro", b:"<b>Vítima silenciosa/inconsciente</b> é a mais grave. Quem grita está consciente e respirando. Avalie ABC primeiro."},
+  {s:"PS", f:"Kit de primeiros socorros recomendado no carro", b:"Luvas descartáveis, gazes esterilizadas, atadura, antisséptico, tesoura sem ponta, manta térmica. <b>NÃO inclua medicamentos.</b>"},
+
+  // === MEIO AMBIENTE (8 cards) ===
+  {s:"MA", f:"Principais gases poluentes do veículo", b:"<b>CO</b> (monóxido — tóxico)<br><b>CO₂</b> (dióxido — efeito estufa)<br><b>NOx</b> (óxidos de nitrogênio — chuva ácida)<br><b>HC</b> (hidrocarbonetos não queimados)"},
+  {s:"MA", f:"Função do catalisador", b:"Transforma <b>gases tóxicos</b> (CO, NOx, HC) em substâncias menos nocivas (CO₂, N₂, H₂O) antes do escapamento."},
+  {s:"MA", f:"Descarte correto de óleo lubrificante usado", b:"Apenas em <b>postos credenciados, oficinas ou ecopontos</b>. 1L de óleo contamina 1 milhão de litros de água. (Res. CONAMA 362)"},
+  {s:"MA", f:"Descarte correto de pneus velhos", b:"<b>Ecopontos, borracharias ou pontos do fabricante</b>. Queimar pneus é crime ambiental. (Res. CONAMA 416)"},
+  {s:"MA", f:"Poluição sonora no trânsito — fontes", b:"<b>Buzina</b> excessiva, <b>escapamento adulterado</b>, <b>som automotivo</b> em volume alto. Som alto em via pública = grave (5 pts) + apreensão. (Art. 228 CTB)"},
+  {s:"MA", f:"Condução econômica (eco-driving) — princípios", b:"Marcha adequada à rotação, <b>velocidade constante</b>, <b>antecipação</b> (evita freadas/acelerações bruscas), manutenção em dia, ar-condicionado consciente."},
+  {s:"MA", f:"Combustíveis e emissões", b:"Gasolina brasileira tem <b>27% de etanol</b> anidro misturado. Diesel S-10 emite menos enxofre. Elétricos/híbridos = zero emissão direta."},
+  {s:"MA", f:"O que evitar para reduzir impacto ambiental", b:"Não jogar lixo pela janela, não deixar motor ligado parado por longos períodos, não usar combustível adulterado, manutenção em dia."},
+
+  // === MECÂNICA BÁSICA (10 cards) ===
+  {s:"MEC", f:"Significado das cores das luzes no painel", b:"<b>Verde/azul</b>: informação<br><b>Amarela/laranja</b>: atenção, verifique em breve<br><b>Vermelha</b>: pare imediatamente — perigo grave"},
+  {s:"MEC", f:"Luz vermelha do óleo acesa", b:"<b>Pressão de óleo baixa</b> — pare o motor imediatamente para evitar fundi-lo."},
+  {s:"MEC", f:"Luz vermelha do motor acesa (check engine)", b:"Falha que pode ser séria — reduza velocidade, evite trafegar, procure mecânico. Se amarela piscando: ainda pode rodar até a oficina."},
+  {s:"MEC", f:"Luz amarela do ABS acesa", b:"Sistema antitravamento desativado. O <b>freio comum continua funcionando</b>, mas com risco de travar rodas em frenagem brusca. Procure oficina."},
+  {s:"MEC", f:"Calibragem dos pneus — frequência", b:"<b>A cada 15 dias</b>, com pneus FRIOS. Pressão conforme manual ou adesivo na coluna do motorista. Pneu mal calibrado: gasta mais, desgasta irregular, perde aderência."},
+  {s:"MEC", f:"Profundidade mínima dos sulcos do pneu", b:"<b>1,6 mm</b>. Abaixo disso = pneu careca, infração grave + risco grave de aquaplanagem."},
+  {s:"MEC", f:"Troca de óleo do motor — quando", b:"Conforme manual: geralmente entre <b>5.000 e 10.000 km</b>, ou prazo máximo (ex. 1 ano), o que vier primeiro."},
+  {s:"MEC", f:"Líquido do sistema de freios — quando trocar", b:"Conforme manual, geralmente a cada <b>2 anos ou 30.000 km</b>. O fluido absorve umidade e perde eficiência."},
+  {s:"MEC", f:"Radiador — quando verificar o nível", b:"Apenas com o motor <b>FRIO</b>. Abrir com motor quente = queimadura grave pelo vapor sob pressão."},
+  {s:"MEC", f:"Alinhamento e balanceamento — quando fazer", b:"A cada <b>10.000 km</b> ou ao trocar pneus. Sintomas: volante puxando para um lado, vibração em alta velocidade, desgaste irregular."},
+];
+
+const SUBJECTS = {
+  LEG: "Legislação",
+  SIN: "Sinalização",
+  DD: "Direção Defensiva",
+  PS: "Primeiros Socorros",
+  MA: "Meio Ambiente",
+  MEC: "Mecânica Básica",
+  hard: "Não sabidos"
+};
+
+// =========================================================================
+// ESTADO E LÓGICA
+// =========================================================================
+const KEY = "detran_rj_flashcards_v1";
+let state = {
+  filter: "all",
+  idx: 0,
+  flipped: false,
+  knowledge: loadKnowledge(), // por id (índice no CARDS): "know" | "unknown" | undefined
+};
+
+function loadKnowledge() {
+  try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e) { return {}; }
+}
+function saveKnowledge() {
+  try { localStorage.setItem(KEY, JSON.stringify(state.knowledge)); } catch(e) {}
+}
+
+function getFiltered() {
+  if (state.filter === "all") return CARDS.map((c, i) => ({...c, _i: i}));
+  if (state.filter === "hard") {
+    return CARDS.map((c, i) => ({...c, _i: i}))
+      .filter(c => state.knowledge[c._i] !== "know");
+  }
+  return CARDS.map((c, i) => ({...c, _i: i}))
+    .filter(c => c.s === state.filter);
+}
+
+function $(id) { return document.getElementById(id); }
+
+function renderCounts() {
+  $("cnt-all").textContent = `(${CARDS.length})`;
+  Object.keys(SUBJECTS).forEach(k => {
+    if (k === "hard") {
+      const n = CARDS.filter((_, i) => state.knowledge[i] !== "know").length;
+      $("cnt-hard").textContent = `(${n})`;
+    } else {
+      const el = $(`cnt-${k}`);
+      if (el) el.textContent = `(${CARDS.filter(c => c.s === k).length})`;
+    }
+  });
+}
+
+function renderStats() {
+  const know = Object.values(state.knowledge).filter(v => v === "know").length;
+  const unknown = Object.values(state.knowledge).filter(v => v === "unknown").length;
+  const pct = Math.round(know / CARDS.length * 100);
+  $("stat-know").textContent = know;
+  $("stat-unknown").textContent = unknown;
+  $("stat-progress").textContent = pct + "%";
+}
+
+function renderCard() {
+  const filtered = getFiltered();
+  if (filtered.length === 0) {
+    $("card-question").innerHTML = "🎉 Nenhum card neste filtro.<br><span style='font-size:14px; color:#6a7384;'>Parabéns — você dominou todos!</span>";
+    $("card-answer").innerHTML = "";
+    $("card-subject").textContent = "—";
+    $("card-subject-back").textContent = "—";
+    $("card-counter").textContent = "0 / 0";
+    $("filter-progress").style.width = "100%";
+    $("filter-progress-pct").textContent = "100%";
+    return;
+  }
+  if (state.idx >= filtered.length) state.idx = 0;
+  if (state.idx < 0) state.idx = filtered.length - 1;
+  const c = filtered[state.idx];
+
+  $("card-subject").textContent = SUBJECTS[c.s];
+  $("card-subject-back").textContent = SUBJECTS[c.s];
+  $("card-question").innerHTML = c.f;
+  $("card-answer").innerHTML = c.b;
+  $("card-counter").textContent = `Card ${state.idx + 1} / ${filtered.length}`;
+  const pct = Math.round((state.idx + 1) / filtered.length * 100);
+  $("filter-progress").style.width = pct + "%";
+  $("filter-progress-pct").textContent = pct + "%";
+
+  // estado do "já sei" / "não sei"
+  const cur = state.knowledge[c._i];
+  $("btn-known").style.opacity = cur === "know" ? "1" : "0.85";
+  $("btn-unknown").style.opacity = cur === "unknown" ? "1" : "0.85";
+  $("btn-known").textContent = cur === "know" ? "✓ Já sei (marcado)" : "✓ Já sei";
+  $("btn-unknown").textContent = cur === "unknown" ? "✗ Não sei (marcado)" : "✗ Não sei";
+
+  // desvira o card
+  $("card").classList.remove("flipped");
+  state.flipped = false;
+}
+
+// Bindings
+$("card").addEventListener("click", (e) => {
+  // não vira se clicou em botão dentro
+  if (e.target.closest(".btn")) return;
+  state.flipped = !state.flipped;
+  $("card").classList.toggle("flipped", state.flipped);
+});
+
+$("btn-prev").onclick = () => { state.idx -= 1; renderCard(); };
+$("btn-next").onclick = () => { state.idx += 1; renderCard(); };
+
+$("btn-known").onclick = () => {
+  const filtered = getFiltered();
+  if (filtered.length === 0) return;
+  const c = filtered[state.idx];
+  state.knowledge[c._i] = "know";
+  saveKnowledge();
+  renderStats();
+  renderCounts();
+  // avança automaticamente
+  setTimeout(() => { state.idx += 1; renderCard(); }, 200);
+};
+$("btn-unknown").onclick = () => {
+  const filtered = getFiltered();
+  if (filtered.length === 0) return;
+  const c = filtered[state.idx];
+  state.knowledge[c._i] = "unknown";
+  saveKnowledge();
+  renderStats();
+  renderCounts();
+  setTimeout(() => { state.idx += 1; renderCard(); }, 200);
+};
+
+// Filtros
+document.querySelectorAll(".chip").forEach(chip => {
+  chip.onclick = () => {
+    document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+    chip.classList.add("active");
+    state.filter = chip.dataset.filter;
+    state.idx = 0;
+    renderCard();
+  };
+});
+
+// Teclas: setas + barra de espaço
+document.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowLeft") { state.idx -= 1; renderCard(); }
+  if (e.key === "ArrowRight") { state.idx += 1; renderCard(); }
+  if (e.key === " ") { e.preventDefault(); $("card").click(); }
+});
+
+// Swipe horizontal no iOS (anterior/próximo)
+let touchStartX = null, touchStartY = null;
+const stage = document.querySelector(".card-stage");
+stage.addEventListener("touchstart", (e) => {
+  touchStartX = e.touches[0].clientX;
+  touchStartY = e.touches[0].clientY;
+}, {passive: true});
+stage.addEventListener("touchend", (e) => {
+  if (touchStartX === null) return;
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  const dy = e.changedTouches[0].clientY - touchStartY;
+  // só considera swipe se for horizontal e largo
+  if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+    if (dx < 0) { state.idx += 1; renderCard(); }
+    else { state.idx -= 1; renderCard(); }
+  }
+  touchStartX = null;
+}, {passive: true});
+
+// Inicializa
+renderCounts();
+renderStats();
+renderCard();
+</script>
+</body>
+</html>
