@@ -464,6 +464,231 @@ const QUIZZES = [
     {s:"MEC", q:"O alinhamento e balanceamento dos pneus servem para:", o:["Apenas beleza","Evitar desgaste irregular, melhorar dirigibilidade e economizar combustível","Aumentar velocidade","Diminuir o som"], c:1, e:"Alinhamento corrige ângulos das rodas, balanceamento equilibra peso. Faça a cada 10.000 km ou ao trocar pneus."},
     {s:"MEC", q:"O painel exibe luz amarela do ABS. O que significa?", o:["Sistema de freio convencional falhou","Sistema antitravamento de rodas (ABS) com problema — freio comum funciona, mas procure mecânico","Acabou combustível","Tudo certo"], c:1, e:"Luz amarela ABS acesa: o antitravamento está desativado, mas o freio hidráulico continua funcionando. Procure oficina para diagnóstico."},
   ],
+
+  // ============== SIMULADO 5 ==============
+  [
+    // --- Legislação (10) ---
+    {s:"LEG", q:"O valor de uma multa LEVE é:", o:["R$ 88,38","R$ 130,16","R$ 195,23","R$ 293,47"], c:0, e:"Leve: R$ 88,38 (3 pts). Média: R$ 130,16 (4 pts). Grave: R$ 195,23 (5 pts). Gravíssima: R$ 293,47 (7 pts)."},
+    {s:"LEG", q:"A velocidade mínima permitida em uma via é igual a:", o:["1/4 da máxima","1/3 da máxima","Metade (1/2) da máxima","Não existe velocidade mínima"], c:2, e:"Art. 62 CTB: velocidade mínima = metade da máxima permitida. Andar abaixo (salvo necessidade) = infração média."},
+    {s:"LEG", q:"O prazo máximo para indicar o condutor em multa por radar/foto é:", o:["10 dias","15 dias","30 dias","60 dias"], c:2, e:"30 dias da notificação. Sem indicação, recai a multa NIC (Não Identificação) no proprietário, além da multa original."},
+    {s:"LEG", q:"A 1ª instância para recurso de multa é:", o:["JARI","CETRAN","CONTRAN","DENATRAN"], c:0, e:"JARI (Junta Administrativa de Recursos de Infrações) é a 1ª instância. CETRAN é a 2ª. Prazo: 30 dias da notificação para apresentar defesa."},
+    {s:"LEG", q:"Dirigir veículo com habilitação vencida há mais de 30 dias é infração:", o:["Leve","Média","Grave","Gravíssima"], c:3, e:"Art. 162, V CTB: gravíssima, 7 pts, R$ 293,47 + retenção do veículo até regularização."},
+    {s:"LEG", q:"A validade da CNH para condutor de 65 anos é:", o:["10 anos","5 anos","3 anos","1 ano"], c:1, e:"50 a 69 anos: validade 5 anos. Até 49: 10 anos. 70+: 3 anos."},
+    {s:"LEG", q:"Dirigir sob efeito de drogas tem a mesma penalidade que:", o:["Excesso de velocidade","Dirigir alcoolizado (art. 165)","Estacionar errado","Falar ao celular"], c:1, e:"Art. 165 CTB: drogas = mesma pena do álcool — gravíssima x10, suspensão CNH 12 meses, retenção do veículo."},
+    {s:"LEG", q:"Empinar moto (cavalo de pau) em via pública é:", o:["Permitido em via vazia","Infração média","Gravíssima x10 + crime se gerar perigo","Apenas em rodovia"], c:2, e:"Art. 175 CTB: gravíssima x10 (R$ 2.934,70), suspensão CNH, recolhimento da moto. Pode configurar crime (art. 308) se em via pública com perigo."},
+    {s:"LEG", q:"O prazo para transferir veículo após a compra é de:", o:["15 dias","30 dias","60 dias","6 meses"], c:1, e:"Art. 233 CTB: 30 dias. Não fazer = infração gravíssima para o NOVO proprietário."},
+    {s:"LEG", q:"A categoria 'D' da CNH habilita a conduzir:", o:["Motocicletas","Automóveis","Caminhões","Ônibus e veículos de transporte coletivo"], c:3, e:"D = ônibus, micro-ônibus e veículos de transporte coletivo. Requisitos: 21 anos, CNH C há 2 anos, ou B há 2 anos com curso específico."},
+
+    // --- Direção Defensiva (7) ---
+    {s:"DD", q:"O tempo de reação médio de um motorista atento é:", o:["0,3 segundos","1 segundo","2,5 segundos","4 segundos"], c:1, e:"Cerca de 1 segundo entre ver o perigo e iniciar a frenagem. Álcool, sono ou celular podem dobrar/triplicar esse tempo."},
+    {s:"DD", q:"Para sair de uma derrapagem da traseira (rabeada), o correto é:", o:["Freiar bruscamente","Virar o volante para o lado OPOSTO da derrapagem","Acompanhar com o volante para o MESMO lado da derrapagem e tirar o pé dos pedais","Acelerar"], c:2, e:"Vire o volante para o lado da derrapagem (acompanha o giro). Tire o pé do acelerador E do freio. Quando alinhar, endireite."},
+    {s:"DD", q:"A garoa fina pode ser MAIS perigosa que chuva forte porque:", o:["Não dá pra ver","Mistura óleo da pista com pouca água, criando filme escorregadio","Não é perigosa","Causa ofuscamento"], c:1, e:"Nos primeiros minutos de chuva, o óleo acumulado emulsifica com pouca água e reduz drasticamente a aderência. Reduza velocidade."},
+    {s:"DD", q:"A posição recomendada das mãos no volante hoje é:", o:["12 e 6","10 e 2","9 e 3","8 e 4"], c:2, e:"9h e 3h: posição moderna recomendada, reduz risco de lesão por airbag e dá melhor controle. A antiga 10 e 2 está superada."},
+    {s:"DD", q:"Em descida íngreme com falha de freio, o procedimento é:", o:["Pular do carro","Reduzir marchas (freio motor), puxar freio de mão gradualmente, buzinar e raspar lateralmente em mureta como último recurso","Ligar o pisca-alerta apenas","Acelerar para passar rápido"], c:1, e:"Sequência: freio motor (marcha baixa) → freio de mão progressivo → raspar lateral (mureta, canteiro) → buzinar para alertar. Nunca pular do carro em movimento."},
+    {s:"DD", q:"A distância lateral mínima ao ultrapassar um ciclista é:", o:["50 cm","1 metro","1,5 metro","2,5 metros"], c:2, e:"Resolução CONTRAN: 1,5 metro. Distância menor é infração grave."},
+    {s:"DD", q:"Em pneu estourado durante a condução, deve-se:", o:["Frear bruscamente","NÃO frear — segurar firme o volante, retirar o pé do acelerador e deixar desacelerar","Acelerar","Virar bruscamente"], c:1, e:"Freada brusca pode descontrolar o carro. Segure o volante firme, retire o pé do acelerador, ligue pisca-alerta, pare em local seguro."},
+
+    // --- Sinalização (5) ---
+    {s:"SIN", q:"A placa R-3 (circular vermelha com traço branco horizontal) significa:", o:["Pare","Sentido proibido — contramão","Velocidade máxima","Proibido estacionar"], c:1, e:"R-3 'Sentido proibido': você está entrando na contramão. Volte imediatamente."},
+    {s:"SIN", q:"A placa R-20 'Velocidade mínima' é circular com fundo:", o:["Branco","Amarelo","Azul","Vermelho"], c:2, e:"R-20 é a única placa de regulamentação com fundo azul. Número e orla brancos. Trafegar abaixo do valor é infração."},
+    {s:"SIN", q:"Cor de placas de obras / trecho em intervenção:", o:["Vermelho e branco","Verde e branco","Laranja e preto","Roxo"], c:2, e:"Fundo laranja com pictogramas pretos. Sinalização temporária — atenção redobrada, redução de velocidade."},
+    {s:"SIN", q:"Faixa zebrada amarela e preta no pavimento serve para:", o:["Indicar estacionamento","Indicar área de segurança — não pode trafegar/estacionar","Indicar pista exclusiva","Indicar ponto de ônibus"], c:1, e:"Área de não-circulação. Comum em bifurcações, entradas de pontes, separação de fluxos. Tráfego ali é infração."},
+    {s:"SIN", q:"A placa A-15 (atenção escolares) é:", o:["Circular vermelha","Losango amarelo com duas crianças correndo","Quadrada verde","Azul com 'ESCOLA'"], c:1, e:"Advertência: losango amarelo, pictograma preto de crianças. Escola próxima — reduza, atenção redobrada."},
+
+    // --- Primeiros Socorros (3) ---
+    {s:"PS", q:"A frequência correta de compressões na RCP é:", o:["50 a 70 por minuto","100 a 120 por minuto","150 por minuto","200 por minuto"], c:1, e:"100 a 120 compressões por minuto. Ritmo da música 'Stayin' Alive' funciona como referência."},
+    {s:"PS", q:"Em vítima de queimadura de 2º grau (com bolhas), deve-se:", o:["Estourar as bolhas","Passar manteiga","Lavar com água fria, NÃO estourar bolhas, cobrir com pano limpo e ir ao hospital","Aplicar gelo direto"], c:2, e:"Água fria 10-20 min, NUNCA estoure bolhas (são proteção natural), cubra com pano limpo, hospital."},
+    {s:"PS", q:"A manobra de Heimlich é usada em casos de:", o:["Hemorragia","Engasgo com obstrução das vias aéreas","Fratura","Queimadura"], c:1, e:"Compressões abdominais rápidas para desalojar objeto preso na garganta. Adulto consciente: fique atrás, abrace e comprima."},
+
+    // --- Meio Ambiente (3) ---
+    {s:"MA", q:"PROCONVE é:", o:["Sindicato de motoristas","Programa de controle de poluição por veículos","Empresa de combustível","Tipo de pneu"], c:1, e:"Programa de Controle da Poluição do Ar por Veículos Automotores. Define padrões progressivos de emissão para fabricantes (L1 a L8)."},
+    {s:"MA", q:"A direção econômica (eco-driving) pode reduzir o consumo em até:", o:["1-2%","5%","20-30%","60%"], c:2, e:"Até 30% de redução. Inclui: marcha adequada, velocidade constante, antecipação, manutenção em dia, calibragem correta."},
+    {s:"MA", q:"O uso de bateria de carro descartada incorretamente causa:", o:["Sem impacto","Contaminação do solo e água por chumbo (tóxico)","Apenas mau cheiro","Reciclagem natural"], c:1, e:"Bateria contém chumbo e ácido sulfúrico — tóxicos. Resolução CONAMA 401 obriga lojas/fabricantes a recolher."},
+
+    // --- Mecânica (2) ---
+    {s:"MEC", q:"A correia dentada serve para:", o:["Acelerar o carro","Sincronizar válvulas e pistões do motor","Resfriar","Frear"], c:1, e:"Sincroniza o movimento das válvulas com os pistões. Romper = válvula bate em pistão = motor destruído. Trocar conforme manual (50-80 mil km)."},
+    {s:"MEC", q:"Sinais de amortecedor gasto incluem:", o:["Carro mais econômico","Carro pula após buracos, balança em curvas, freio mais longo","Pneu novo","Motor mais silencioso"], c:1, e:"Amortecedor desgastado prejudica suspensão: instabilidade em curva, freio menos eficiente, desgaste irregular do pneu. Troca aos pares."},
+  ],
+
+  // ============== SIMULADO 6 ==============
+  [
+    // --- Legislação (10) ---
+    {s:"LEG", q:"Conduzir veículo com excesso de velocidade ACIMA de 50% da máxima permitida é:", o:["Média","Grave","Gravíssima x3 + suspensão imediata da CNH","Apenas advertência"], c:2, e:"Art. 218, III: gravíssima x3 (R$ 880,41), 7 pts e suspensão imediata. Ex: 95 km/h em via de 60 km/h."},
+    {s:"LEG", q:"A multa por estacionar em vaga de PCD sem credencial é:", o:["Leve","Média","Grave","Gravíssima"], c:2, e:"Art. 181, XVII CTB: grave (5 pts) + remoção do veículo. Mesma regra para vagas de idoso."},
+    {s:"LEG", q:"O dono de veículo que vende e não comunica em 30 dias:", o:["Não tem problema","Responde por multas/acidentes do novo dono","Recebe a CNH cassada","É preso"], c:1, e:"Art. 134 CTB: sem comunicação de venda, o antigo dono responde solidariamente. Faça a comunicação no DETRAN!"},
+    {s:"LEG", q:"O EAR (Exerce Atividade Remunerada) na CNH é exigência para:", o:["Qualquer condutor","Motorista profissional (táxi, app, escolar, ambulância, carga)","Apenas caminhoneiros","Apenas motociclistas"], c:1, e:"Motorista profissional. Requisitos: 21 anos, CNH há 2 anos sem suspensão, curso específico, exames a cada renovação."},
+    {s:"LEG", q:"Avançar a placa PARE (R-1) em cruzamento é:", o:["Leve","Média","Grave","Gravíssima"], c:3, e:"Art. 208 CTB: gravíssima — 7 pts, R$ 293,47. Mesma penalidade que avançar sinal vermelho."},
+    {s:"LEG", q:"Não usar farol baixo em rodovia durante o dia é:", o:["Permitido","Infração média (4 pts), R$ 130,16","Gravíssima","Sem multa"], c:1, e:"Art. 250, I CTB + Lei 13.290/2016: média, 4 pts. Veículos com DRL (luz diurna) cumprem o requisito automaticamente."},
+    {s:"LEG", q:"Para tirar a categoria 'C' da CNH, o condutor deve ter:", o:["18 anos e qualquer CNH","21 anos e categoria B há 1 ano sem suspensão","CNH A","Nada — basta fazer o curso"], c:1, e:"21 anos, categoria B há pelo menos 1 ano, sem cometer infração grave/gravíssima nem ser reincidente em média nesse período."},
+    {s:"LEG", q:"O ciclomotor (até 50cc) requer:", o:["CNH categoria A","ACC — Autorização para Conduzir Ciclomotor","Nada","CNH B"], c:1, e:"ACC: autorização específica, separada da categoria A. Tem prova teórica e prática própria."},
+    {s:"LEG", q:"O curso de reciclagem para recuperar CNH suspensa tem:", o:["10 horas","20 horas","30 horas-aula presenciais + prova","100 horas"], c:2, e:"30 horas-aula presenciais + prova teórica final. Sem aprovar, não recupera a CNH."},
+    {s:"LEG", q:"O motorista que recusa o bafômetro responde por:", o:["Apenas multa simples","Mesma penalidade do art. 165 (gravíssima x10, suspensão 12 meses)","Nada — é direito","Apenas advertência"], c:1, e:"Art. 165-A CTB: recusa = mesma penalidade do art. 165 (R$ 2.934,70, suspensão 12 meses, retenção do veículo)."},
+
+    // --- Direção Defensiva (7) ---
+    {s:"DD", q:"A distância de frenagem em piso seco a 100 km/h, com reação inclusa, é aproximadamente:", o:["20 metros","40 metros","80 metros","200 metros"], c:2, e:"~80 metros (em molhado: ~120m). Dobra em relação a 60 km/h (~30m). Velocidade alta = distância de frenagem cresce ao quadrado."},
+    {s:"DD", q:"Em situação de capotamento iminente, o procedimento é:", o:["Pular do carro","Segurar firme o volante, manter cinto e proteger a cabeça","Soltar tudo","Frear bruscamente"], c:1, e:"Cinto + airbag protegem se você ficar dentro. Pular = quase sempre fatal. Segure o volante firme e proteja a cabeça com os braços."},
+    {s:"DD", q:"O 'ponto cego' do veículo é mais crítico:", o:["Diretamente atrás","Diagonal traseiro-lateral (não aparece nos espelhos)","Em frente","Em cima"], c:1, e:"Área diagonal traseira lateral. Sempre olhe por cima do ombro antes de mudar de faixa, mesmo após checar espelhos."},
+    {s:"DD", q:"Em curva fechada à esquerda, o olhar do motorista deve focar:", o:["No para-choque do carro da frente","No ponto de saída da curva","Na pista logo à frente","No retrovisor"], c:1, e:"O carro tende a ir para onde os olhos miram. Olhar adiante (ponto de saída) ajuda a antecipar a trajetória."},
+    {s:"DD", q:"Dirigir com calçado tipo chinelo / sandália:", o:["Tudo bem","É perigoso — pode prender ou escorregar do pedal","Só é problema na chuva","Apenas em moto"], c:1, e:"Sapato deve ser fechado e com sola firme. Chinelo, salto alto e sandália podem prender no pedal ou escorregar — risco de acidente."},
+    {s:"DD", q:"O farol de neblina deve ser usado:", o:["Sempre","Apenas em neblina densa, chuva forte ou poeira — junto com o farol baixo","Em vez do farol baixo","Como farol alto"], c:1, e:"É auxiliar — usar apenas em visibilidade reduzida. Em condição normal, usar farol de neblina é infração média."},
+    {s:"DD", q:"Em ponte longa com vento lateral forte, o procedimento é:", o:["Acelerar para passar rápido","Reduzir velocidade, segurar firme com as duas mãos, evitar ultrapassagem","Sair do veículo","Pisca-alerta apenas"], c:1, e:"Vento lateral pode desestabilizar — especialmente caminhões, vans, SUVs altos. Reduza, evite manobras bruscas."},
+
+    // --- Sinalização (5) ---
+    {s:"SIN", q:"A placa A-18 'Saliência ou lombada' indica:", o:["Buraco","Lombada/quebra-molas à frente — reduza para não bater","Estreitamento","Curva"], c:1, e:"Losango amarelo com perfil de lombada. Reduza para não danificar o veículo (para-choque, suspensão)."},
+    {s:"SIN", q:"A placa A-37 'Queda de barreira' é comum em:", o:["Cidades","Serras e trechos montanhosos","Túneis","Pontes"], c:1, e:"Trechos sinuosos em montanhas onde há risco de pedras e terra caírem na pista. Atenção a sujeira no asfalto."},
+    {s:"SIN", q:"A placa marrom retangular indica:", o:["Obras","Atrativos turísticos","Postos de combustível","Hospitais"], c:1, e:"Fundo marrom = sinalização turística (igrejas, parques, mirantes). Símbolos brancos."},
+    {s:"SIN", q:"Tachões refletivos amarelos no centro da pista indicam:", o:["Aceleração","Separação de sentidos opostos (reforçam linha amarela)","Estacionamento","Ponto de parada"], c:1, e:"Amarelos reforçam linha amarela (sentidos opostos). Brancos reforçam linha branca (mesmo sentido). À noite refletem luz dos faróis."},
+    {s:"SIN", q:"Faixa amarela diagonal contínua e larga (zona de não-ultrapassagem) significa:", o:["Pode ultrapassar","Proibida ultrapassagem — reforço em trecho perigoso","Velocidade","Acostamento"], c:1, e:"Reforça proibição em trechos com curvas cegas, lombadas, pontes. Cruzar a faixa = infração gravíssima."},
+
+    // --- Primeiros Socorros (3) ---
+    {s:"PS", q:"Em vítima inconsciente que respira normalmente, deve-se:", o:["Iniciar RCP imediatamente","Posição lateral de segurança (PLS) e aguardar socorro","Levantar","Dar água"], c:1, e:"PLS: deite a vítima de lado, joelho dobrado. Mantém vias aéreas abertas e evita sufocação por vômito."},
+    {s:"PS", q:"Em queimadura química, a primeira ação é:", o:["Aplicar pomada","Lavar com água corrente por pelo menos 20 minutos","Cobrir com pano seco","Esperar evaporar"], c:1, e:"Diluir e remover o agente químico com muita água. Tire roupas contaminadas (cuidado para não espalhar). Hospital."},
+    {s:"PS", q:"Verificação de respiração em vítima — método VOS:", o:["Visualizar Olho Sentido","Ver, Ouvir, Sentir (peito subindo, ar saindo, sopro no rosto)","Volume, Oxigênio, Suporte","Velocidade, Olfato, Som"], c:1, e:"VOS por 10 segundos: ver peito subir, ouvir no ouvido, sentir ar no rosto. Sem isso = inicia RCP."},
+
+    // --- Meio Ambiente (3) ---
+    {s:"MA", q:"A pressão correta dos pneus economiza combustível em:", o:["0%","Até 5%","Até 50%","Mais de 80%"], c:1, e:"Pneu murcho aumenta resistência ao rolamento e consumo. Calibragem correta = economia + segurança."},
+    {s:"MA", q:"Engarrafamento em geral aumenta a poluição porque:", o:["Não aumenta","Para-arranca = motor opera em regime ineficiente, mais emissões por km","Apenas faz barulho","Sem impacto"], c:1, e:"Motor em rotação baixa + acelerações constantes = pior eficiência de combustão. Mobilidade urbana eficiente reduz emissão coletiva."},
+    {s:"MA", q:"O ar-condicionado aumenta o consumo do veículo em aproximadamente:", o:["0%","10%","50%","100%"], c:1, e:"~10% de consumo extra. Em alta velocidade, é melhor que abrir vidro (que aumenta arrasto aerodinâmico)."},
+
+    // --- Mecânica (2) ---
+    {s:"MEC", q:"A função do filtro de ar do motor é:", o:["Filtrar combustível","Impedir sujeira de entrar na admissão do motor","Reduzir ruído","Esfriar o motor"], c:1, e:"Retém poeira e impurezas do ar antes que entrem no motor. Sujo = motor 'respira mal', perde potência, consome mais."},
+    {s:"MEC", q:"A vida útil média de uma bateria automotiva é:", o:["6 meses","2 a 4 anos","10 anos","Para sempre"], c:1, e:"2 a 4 anos. Sinais de fim: carro custa a pegar, painel apaga ao dar partida, faróis fracos com motor desligado."},
+  ],
+
+  // ============== SIMULADO 7 ==============
+  [
+    // --- Legislação (10) ---
+    {s:"LEG", q:"O Conselho Nacional de Trânsito (CONTRAN) é responsável por:", o:["Aplicar multas","Criar normas e diretrizes de trânsito","Habilitar motoristas","Vender veículos"], c:1, e:"CONTRAN é o órgão máximo normativo do SNT. SENATRAN coordena políticas; DETRAN executa nos estados."},
+    {s:"LEG", q:"Pneu careca (sulcos abaixo de 1,6mm) é infração:", o:["Leve","Média","Grave (5 pts)","Gravíssima"], c:2, e:"Art. 230, XVIII CTB: grave + retenção do veículo. Pneu careca causa aquaplanagem e perda de aderência."},
+    {s:"LEG", q:"O direito de dirigir pode ser suspenso por:", o:["3 dias","1 mês","De 6 meses a 2 anos","10 anos"], c:2, e:"Suspensão: 6 meses a 2 anos (por pontos). Reincidência em 12 meses: 8 meses a 2 anos. Cassação: 2 anos sem poder reabilitar."},
+    {s:"LEG", q:"Trafegar pelo acostamento (salvo emergência) é:", o:["Permitido","Infração média","Grave","Gravíssima"], c:3, e:"Art. 193 CTB: gravíssima (7 pts), R$ 293,47. Acostamento é para emergência."},
+    {s:"LEG", q:"A infração mais cara do CTB (multa x60) é:", o:["Dirigir alcoolizado","Transporte clandestino de passageiros","Excesso de velocidade","Bater e fugir"], c:1, e:"Art. 231, VIII CTB: transporte irregular de passageiros = R$ 17.608,20 (x60). É a multa mais alta do CTB."},
+    {s:"LEG", q:"Equipamentos OBRIGATÓRIOS em um automóvel incluem:", o:["Extintor","Triângulo, macaco, chave de roda, estepe, espelhos, cinto","GPS","Câmera"], c:1, e:"Res. CONTRAN 14/98. Extintor não é mais obrigatório em carros de passeio desde 2015."},
+    {s:"LEG", q:"Dirigir com CNH SUSPENSA é:", o:["Permitido apenas em emergência","Crime de trânsito + cassação da CNH","Infração leve","Apenas administrativa"], c:1, e:"Art. 307 CTB: crime + cassação (2 anos sem poder reabilitar) + multa gravíssima x3."},
+    {s:"LEG", q:"A placa Mercosul tem o formato:", o:["3 letras + 4 números","4 letras + 1 número + 1 letra + 2 números (ex: ABC1D23)","2 letras + 5 números","Apenas números"], c:1, e:"ABC1D23. Tem bandeira do Brasil e nome do país no topo, sigla do estado no centro."},
+    {s:"LEG", q:"Crianças menores de 10 anos em motocicleta:", o:["Podem ir","Proibido — infração gravíssima","Só com capacete","Apenas em rodovia"], c:1, e:"Art. 244, V CTB: proibido transportar criança menor de 10 anos em moto. Gravíssima + retenção da moto."},
+    {s:"LEG", q:"Avançar a placa 'DÊ A PREFERÊNCIA' sem ceder passagem é:", o:["Permitido","Infração média","Grave","Gravíssima"], c:3, e:"Art. 215 CTB: deixar de dar preferência onde indicado = gravíssima (7 pts)."},
+
+    // --- Direção Defensiva (7) ---
+    {s:"DD", q:"A regra dos 2 segundos em PISTA MOLHADA aumenta para:", o:["1 segundo","3 segundos","4 segundos","6 segundos"], c:2, e:"Dobre a distância em pista molhada = 4 segundos. Em neblina ou neve: triplicar (6+ segundos)."},
+    {s:"DD", q:"A 'visão em túnel' ocorre principalmente:", o:["Em pouca luz","Em alta velocidade","À noite","Em chuva"], c:1, e:"Quanto maior a velocidade, mais o campo visual se concentra no centro. Por isso é mais difícil ver pedestres laterais em alta velocidade."},
+    {s:"DD", q:"Sinais de cansaço/sono que exigem PARAR a viagem:", o:["Apenas dor de cabeça","Bocejar, piscar muito, perder foco da via, esquecer trechos","Apenas fome","Sede"], c:1, e:"Microsono = principal causa de acidentes em rodovia. Pare a cada 2h em viagens longas, evite dirigir entre 1h e 5h da manhã."},
+    {s:"DD", q:"Em DESCIDA íngreme, o procedimento correto com câmbio AUTOMÁTICO é:", o:["Modo 'D' sempre","Reduzir manualmente (L, 2, ou modo manual) para usar o freio motor","Ponto morto","Reverter"], c:1, e:"Mesmo em automático, use modo L, 2 ou paddle shift para reduzir marcha — evita aquecimento dos freios."},
+    {s:"DD", q:"O passageiro do banco da frente deve sentar:", o:["Com cinto, encosto reto, sem pés no painel","Como quiser","Com pés no painel","Reclinado totalmente"], c:0, e:"Pés no painel + airbag = lesão gravíssima na bacia/coluna. Cinto sempre, encosto reto, pés no chão."},
+    {s:"DD", q:"Em alta velocidade, mudar de faixa requer:", o:["Movimento brusco","Movimento suave e gradual, com seta com antecedência","Não usar seta","Frenagem brusca"], c:1, e:"Em alta velocidade, manobras bruscas podem desestabilizar o carro. Antecipe a mudança, sinalize e suavize."},
+    {s:"DD", q:"O conceito de 'condução defensiva' difere de 'preventiva' porque:", o:["São iguais","Preventiva é ANTES de dirigir (manutenção, planejamento); Defensiva é DURANTE (reações)","Preventiva é só em rodovia","Defensiva é só na cidade"], c:1, e:"Preventiva = pré-condução (carro em ordem, motorista descansado, rota planejada). Defensiva = reação a riscos durante a condução."},
+
+    // --- Sinalização (5) ---
+    {s:"SIN", q:"A placa R-7 'Proibido ultrapassar' apresenta:", o:["1 carro só","2 carros lado a lado, o da esquerda em vermelho cortado","Triangular","Cores quentes"], c:1, e:"Circular branca, orla vermelha, 2 carros (o da esquerda em vermelho cortado por barra). Vale do local da placa até cruzamento ou placa de fim."},
+    {s:"SIN", q:"A linha amarela TRACEJADA no centro da pista permite:", o:["Apenas ultrapassagem em via plana","Ultrapassagem e mudança de faixa para o sentido oposto, com segurança","Estacionamento","Nada"], c:1, e:"Tracejada = permitida ultrapassagem. Contínua = proibida. Sempre verifique se há visibilidade segura para ultrapassar."},
+    {s:"SIN", q:"A linha BRANCA contínua entre duas faixas no mesmo sentido significa:", o:["Pode mudar","Proibida mudança de faixa naquele trecho","Apenas em chuva","Pista exclusiva"], c:1, e:"Contínua = proibe a mudança. Tracejada = permite. Geralmente perto de cruzamentos, túneis, áreas críticas."},
+    {s:"SIN", q:"A placa A-2a (curva à esquerda - suave) difere da A-1a porque:", o:["É vermelha","A-1 é curva acentuada (perigo maior); A-2 é curva normal","Não há diferença","É de regulamentação"], c:1, e:"A-1 = curva acentuada (ângulo fechado); A-2 = curva normal/suave. Ambas no losango amarelo."},
+    {s:"SIN", q:"A linha de retenção (linha branca larga antes do cruzamento) marca:", o:["Onde acelerar","Onde parar antes da faixa de pedestres em semáforo vermelho/placa PARE","Estacionamento","Pista exclusiva"], c:1, e:"Veículo deve parar atrás dela em vermelho/PARE, deixando a faixa de pedestres livre."},
+
+    // --- Primeiros Socorros (3) ---
+    {s:"PS", q:"Em vítima com fratura EXPOSTA (osso saindo da pele), o socorrista deve:", o:["Tentar empurrar o osso de volta","Cobrir com pano limpo, imobilizar como está, NÃO recolocar, chamar 192","Lavar com álcool","Cortar a roupa"], c:1, e:"NUNCA tente recolocar o osso. Cobre com pano limpo, imobilize, chame socorro. Risco grave de infecção e lesão de nervos/vasos."},
+    {s:"PS", q:"Em vítima de convulsão, o socorrista deve:", o:["Segurar a vítima","Colocar algo na boca","Proteger a cabeça, afastar objetos pontiagudos, NÃO segurar, cronometrar","Dar água"], c:2, e:"Nunca segure nem coloque objetos na boca. Proteja cabeça, afaste objetos, cronometre. Após, posição lateral de segurança."},
+    {s:"PS", q:"O telefone direto para PRF (Polícia Rodoviária Federal) é:", o:["190","191","193","197"], c:1, e:"191 PRF (rodovias federais). 192 SAMU; 193 Bombeiros; 190 PM; 197 Polícia Civil."},
+
+    // --- Meio Ambiente (3) ---
+    {s:"MA", q:"O combustível adulterado pode causar:", o:["Mais potência","Danos ao motor, mais emissões, redução de eficiência","Mais economia","Sem efeito"], c:1, e:"Adulteração compromete combustão, danifica injetores e bomba, aumenta poluição. Denuncie postos suspeitos à ANP."},
+    {s:"MA", q:"A 'banguela' (descer em ponto morto) é:", o:["Econômica","Proibida por lei e perigosa (perda de freio motor)","Recomendada","Sem problema"], c:1, e:"Art. 252, II CTB: infração média. Em descida sem freio motor, os freios podem superaquecer e falhar."},
+    {s:"MA", q:"A direção econômica e sustentável inclui:", o:["Acelerar e frear bruscamente","Velocidade constante, marcha adequada, antecipação, manutenção em dia","Ar-condicionado no máximo sempre","Sempre tanque cheio"], c:1, e:"Eco-driving pode reduzir consumo em até 30%. Velocidade constante = motor em regime ideal."},
+
+    // --- Mecânica (2) ---
+    {s:"MEC", q:"O nível mínimo aceitável dos sulcos do pneu é:", o:["0,5 mm","1,6 mm","3 mm","5 mm"], c:1, e:"CONTRAN: 1,6 mm em todos os sulcos principais. Abaixo: pneu careca, infração grave + risco de aquaplanagem."},
+    {s:"MEC", q:"Se o ponteiro de temperatura do motor entrar no VERMELHO durante condução:", o:["Acelerar para esfriar","PARAR imediatamente, desligar, esperar esfriar antes de abrir radiador","Continuar normal","Encher de água quente"], c:1, e:"Risco de fundir o motor. Pare em local seguro, espere 30+ min para esfriar, verifique nível de água, procure mecânico."},
+  ],
+
+  // ============== SIMULADO 8 ==============
+  [
+    // --- Legislação (10) ---
+    {s:"LEG", q:"Estacionar em fila dupla em via pública é infração:", o:["Leve","Média","Grave (5 pts) + remoção","Gravíssima"], c:2, e:"Art. 181, XV CTB: grave. Atrapalha o tráfego e gera risco para todos."},
+    {s:"LEG", q:"O motorista que provoca acidente DOLOSO com vítima fatal responde por:", o:["Multa só","Crime de trânsito (art. 302) — homicídio culposo no trânsito","Apenas administrativa","Nada"], c:1, e:"Art. 302 CTB: homicídio culposo na direção de veículo = reclusão de 2 a 4 anos + suspensão CNH. Se houver dolo eventual: crime comum (homicídio)."},
+    {s:"LEG", q:"O exame teórico do DETRAN é regulamentado por:", o:["Apenas o estado","CONTRAN (Resolução 789/2020) — padrão nacional","CFC","Polícia"], c:1, e:"CONTRAN define o programa nacional. DETRAN aplica conforme regras locais, mas a prova é padronizada (30 questões, 70% para aprovação)."},
+    {s:"LEG", q:"Validade do exame de aptidão física e mental para CNH:", o:["1 mês","6 meses","Igual à validade da CNH (5 ou 10 anos, conforme idade)","Sem prazo"], c:2, e:"Validade do exame médico = validade da CNH. Renovação obrigatória junto com a CNH."},
+    {s:"LEG", q:"O proprietário do veículo é responsável por:", o:["Nada","Manutenção do veículo em ordem e por infrações quando o condutor não é identificado","Apenas combustível","Apenas multas em rodovia"], c:1, e:"Art. 134 + 257 §7º CTB. Por isso é importante comunicar venda e indicar condutor em multa de radar."},
+    {s:"LEG", q:"O EAR (Exerce Atividade Remunerada) na CNH significa:", o:["Que o motorista é aposentado","Que ele dirige profissionalmente — exige curso e exames extras","Que tem isenção","Que paga mais imposto"], c:1, e:"EAR = profissional. Exigido para táxi, app, escolar, ambulância, transporte coletivo, carga. 21 anos mínimo + curso."},
+    {s:"LEG", q:"Faróis acesos durante o dia em rodovia:", o:["Apenas farol alto","Farol baixo obrigatório (Lei 13.290/2016)","Lanterna apenas","Não é obrigatório"], c:1, e:"Lei 13.290/2016: farol baixo obrigatório em rodovias durante o dia. DRL (luz diurna) cumpre o requisito."},
+    {s:"LEG", q:"Pontuação acumulada de 18 pontos em 12 meses (com 2 gravíssimas) gera:", o:["Nada","Suspensão da CNH","Cassação","Curso obrigatório"], c:0, e:"Limites: 20 pts (com 2+ gravíssimas), 30 pts (com 1 gravíssima), 40 pts (sem gravíssima). Com 18 pts ainda não há suspensão."},
+    {s:"LEG", q:"A multa por dirigir alcoolizado pode ser dobrada em caso de:", o:["Primeira vez","Reincidência em até 12 meses","Sempre","Nunca"], c:1, e:"Art. 165 §1º CTB: reincidência em 12 meses = multa em dobro (R$ 5.869,40). Suspensão da CNH continua sendo 12 meses."},
+    {s:"LEG", q:"O Município pode estabelecer limites de velocidade abaixo dos do CTB:", o:["Não pode","Pode, conforme características da via — placa local prevalece","Apenas em zona escolar","Apenas no centro"], c:1, e:"Art. 61 §1º CTB: o órgão de trânsito local pode fixar limites diferentes, conforme a via. Placa específica sempre prevalece."},
+
+    // --- Direção Defensiva (7) ---
+    {s:"DD", q:"O 'efeito moisson' (massa de água sob o pneu) é mais conhecido como:", o:["Derrapagem","Aquaplanagem","Capotagem","Engripamento"], c:1, e:"Aquaplanagem: pneu perde contato com asfalto por lâmina d'água. Reduza velocidade, mantenha sulcos > 1,6 mm e calibragem correta."},
+    {s:"DD", q:"O método correto para parar veículo SEM ABS em piso molhado é:", o:["Pisar fundo no freio","Frenagem progressiva (cadenciada) — pisar e soltar levemente, mantendo controle direcional","Frear com freio de mão","Apenas reduzir marcha"], c:1, e:"Sem ABS, frenagem forte trava as rodas e perde direção. Frenagem cadenciada (pisar-soltar) mantém controle direcional."},
+    {s:"DD", q:"A função do encosto de cabeça no banco é:", o:["Conforto","Prevenir lesão cervical (whiplash) em colisões traseiras","Apoio para sono","Decoração"], c:1, e:"Topo do encosto na altura do TOPO da cabeça, distância máxima 4cm. Mal ajustado pode AGRAVAR a lesão."},
+    {s:"DD", q:"A 'hipovigilância' ao volante é causada por:", o:["Excesso de café","Monotonia, cansaço, sono — atenção cai sem o motorista perceber","Música alta","Frio"], c:1, e:"Estado de atenção reduzida (microsono). Comum em rodovia longa. Pause a cada 2h, varie estímulos, durma bem antes."},
+    {s:"DD", q:"Em ultrapassagem em rodovia de pista simples, o procedimento mais seguro inclui:", o:["Forçar passagem","Verificar visibilidade ampla, distância livre, sinalizar, acelerar para encurtar tempo na contramão, retornar com segurança","Acelerar antes","Apenas usar seta"], c:1, e:"Visibilidade + distância + diferencial de velocidade adequado. Tempo na contramão deve ser o menor possível."},
+    {s:"DD", q:"Em colisão iminente inevitável, prefira:", o:["Outro carro","Objeto absorvente (mato, arbusto) em vez de objeto rígido (poste)","Pedestre","Animal"], c:1, e:"Atenue energia do impacto. Mato/arbusto > poste/parede. Nunca colida com pedestre ou ciclista. Outro carro só se inevitável."},
+    {s:"DD", q:"Direção em ESTRADA DE TERRA ou cascalho:", o:["Mesma técnica de asfalto","Reduza velocidade, evite frenagens/conversões bruscas, mantenha distância maior (poeira reduz visibilidade)","Acelerar para passar rápido","Não há cuidados"], c:1, e:"Aderência reduzida, poeira limita visibilidade. Conduza com suavidade, evite freadas bruscas, mantenha distância dobrada."},
+
+    // --- Sinalização (5) ---
+    {s:"SIN", q:"A placa R-19 com número 110 indica:", o:["Velocidade mínima","Velocidade máxima permitida de 110 km/h","Distância","Identificação"], c:1, e:"R-19 = velocidade máxima. Comum em rodovias de pista dupla bem conservadas. Trafegar acima é infração escalonada."},
+    {s:"SIN", q:"A cor azul nas placas de regulamentação indica:", o:["Proibição","Obrigação positiva (sentido obrigatório, velocidade mínima)","Indicação","Advertência"], c:1, e:"Apenas R-20 (velocidade mínima) e placas de sentido obrigatório (R-24 a R-26) têm fundo azul. Demais regulamentações: branco."},
+    {s:"SIN", q:"A sinalização horizontal de cor BRANCA é usada para:", o:["Separar sentidos opostos","Regular fluxos do MESMO sentido","Apenas em rodovia","Sinalização de obras"], c:1, e:"Branco = mesmo sentido (faixas paralelas, retenção, faixa de pedestre). Amarelo = sentidos opostos."},
+    {s:"SIN", q:"A placa retangular VERDE indica:", o:["Obras","Indicação (cidades, distâncias, direção)","Proibição","Atrativo turístico"], c:1, e:"Verde retangular = indicação em rodovia (placas de cidade, km, saída). Marrom = turística. Azul = serviços."},
+    {s:"SIN", q:"A placa octogonal vermelha é ÚNICA porque:", o:["É vermelha","Tem 8 lados — reconhecível mesmo de trás (forma única)","É grande","Vibra"], c:1, e:"Pare (R-1) é a única placa octogonal — forma reconhecível em qualquer ângulo, mesmo coberta de neve/poeira. Padrão internacional."},
+
+    // --- Primeiros Socorros (3) ---
+    {s:"PS", q:"Em vítima de hemorragia nasal (sangue pelo nariz), incline a cabeça:", o:["Para trás","Para frente, comprimindo as narinas","Para o lado","Não importa"], c:1, e:"Para frente para o sangue NÃO descer pela garganta (causa vômito e engasgo). Comprima narinas por 10 min, respire pela boca."},
+    {s:"PS", q:"Em vítima com fios elétricos energizados ao redor, o socorrista deve:", o:["Tocar para remover","Desligar a energia ANTES de tocar, ou aguardar bombeiros (193)","Usar tudo molhado","Pular sobre"], c:1, e:"Risco de eletrocussão também para o socorrista. Distância mínima 10m de cabo caído, chame Bombeiros + concessionária."},
+    {s:"PS", q:"O exame neurológico básico em vítima consciente inclui verificar:", o:["Sapato","Nível de consciência (responde nome? data?), pupilas, força nos membros","Pressão de pneu","Cor da roupa"], c:1, e:"Sinais de TCE (trauma craniano): confusão, pupilas desiguais, perda de força. Indica urgência."},
+
+    // --- Meio Ambiente (3) ---
+    {s:"MA", q:"A renovação da frota de veículos antigos é importante para:", o:["Aumentar imposto","Reduzir emissões (carros novos poluem menos)","Aumentar congestionamento","Sem efeito"], c:1, e:"Carros antigos (15+ anos) emitem 5-10x mais poluentes que modelos atuais. Programas de sucateamento incentivado existem."},
+    {s:"MA", q:"O óleo lubrificante usado é classificado como:", o:["Lixo doméstico","Resíduo perigoso — descarte regulamentado","Reciclável comum","Inofensivo"], c:1, e:"1L de óleo contamina 1 milhão de litros de água. CONAMA 362: descarte só em postos credenciados, oficinas, ecopontos."},
+    {s:"MA", q:"O ruído excessivo do veículo em via pública causa:", o:["Aumenta velocidade","Poluição sonora — infração grave (art. 228) + apreensão","Não tem efeito","Atrai pedestres"], c:1, e:"Som automotivo em volume alto, escapamento adulterado: grave (5 pts), R$ 195,23 + apreensão do equipamento. Afeta saúde coletiva."},
+
+    // --- Mecânica (2) ---
+    {s:"MEC", q:"A função do alternador é:", o:["Acelerar","Gerar energia elétrica para o veículo e carregar a bateria","Esfriar motor","Trocar marchas"], c:1, e:"Movido pelo motor (via correia), o alternador produz eletricidade e mantém a bateria carregada. Defeito = bateria descarrega, carro não dá partida."},
+    {s:"MEC", q:"Sinais de problema na embreagem (carro manual) incluem:", o:["Sem sinais","Cheiro de queimado, pedal duro/folgado, motor acelera sem o carro andar","Mais economia","Carro mais rápido"], c:1, e:"Embreagem desgastada 'patina' — motor gira sem transmitir potência. Vida útil: 80-150 mil km, depende do uso. Trocar o conjunto (disco, platô, rolamento)."},
+  ],
+
+  // ============== SIMULADO 9 ==============
+  [
+    // --- Legislação (10) ---
+    {s:"LEG", q:"Recusa do bafômetro é tratada pelo CTB como:", o:["Direito","Mesma penalidade do art. 165 (embriaguez): gravíssima x10","Apenas multa pequena","Nada"], c:1, e:"Art. 165-A: tratada como art. 165. Multa R$ 2.934,70, suspensão CNH 12 meses. Tribunais consolidaram a constitucionalidade."},
+    {s:"LEG", q:"A multa por estacionar sobre faixa de pedestres é:", o:["Leve","Média","Grave","Gravíssima"], c:1, e:"Art. 182, VI CTB: média (4 pts). Compromete travessia segura de pedestres. (Há projetos para elevar a grave, mas hoje é média.)"},
+    {s:"LEG", q:"O cinto de segurança no banco TRASEIRO é obrigatório:", o:["Apenas para crianças","Apenas em rodovia","Para todos os ocupantes, em qualquer banco","Apenas em viagens longas"], c:2, e:"Art. 65 CTB: todos os ocupantes, em todos os bancos. Sem cinto = grave (5 pts), R$ 195,23."},
+    {s:"LEG", q:"A idade mínima para ter ACC (Autorização para Ciclomotor) é:", o:["14 anos","16 anos","18 anos","21 anos"], c:2, e:"18 anos, mesmas regras das outras categorias. Resolução CONTRAN 168 e atualizações."},
+    {s:"LEG", q:"Dirigir SEM HABILITAÇÃO (nunca teve CNH) é:", o:["Crime","Infração gravíssima (art. 162, I) + retenção","Não é problema","Apenas advertência"], c:1, e:"Art. 162, I CTB: gravíssima, 7 pts (não há pontos se não tem CNH — então outras consequências), R$ 880,41 + retenção do veículo."},
+    {s:"LEG", q:"Conduzir veículo com lacre ou placa adulterada é:", o:["Apenas administrativa","CRIME (CP art. 311) + infração gravíssima","Sem consequência","Leve"], c:1, e:"CP art. 311: pena reclusão 3-6 anos. CTB art. 230: gravíssima + apreensão do veículo. Crime federal grave."},
+    {s:"LEG", q:"A nota MÍNIMA na prova teórica do DETRAN-RJ é:", o:["50%","60%","70% (21/30 acertos)","80%"], c:2, e:"Resolução CONTRAN 789/2020: 70% — 21 das 30 questões. Reprovou: paga taxa e reagenda nova prova."},
+    {s:"LEG", q:"Multa por estacionar em via de mão dupla, contramão:", o:["Leve","Média","Grave","Gravíssima"], c:1, e:"Art. 181, XII CTB: média. Causa risco e atrapalha o tráfego."},
+    {s:"LEG", q:"Conduzir com o farol ALTO em local com circulação de outros veículos:", o:["Permitido","Infração média — ofusca outros condutores","Leve","Sem multa"], c:1, e:"Art. 250 CTB: usar farol alto onde haja outros veículos em sentido contrário = média. Use o baixo."},
+    {s:"LEG", q:"O CONTRAN é composto por representantes de:", o:["Apenas DETRANs","Ministérios e órgãos federais (Infraestrutura, Justiça, Defesa, Saúde, Meio Ambiente, Educação, etc.)","Polícia","Autoescolas"], c:1, e:"CONTRAN é colegiado interministerial. Decisões são resoluções obrigatórias em todo o país."},
+
+    // --- Direção Defensiva (7) ---
+    {s:"DD", q:"Pneu estourado em movimento — procedimento:", o:["Frear forte e parar","NÃO frear; segurar firme o volante, tirar pé do acelerador, deixar desacelerar, parar com pisca-alerta","Acelerar para passar","Virar bruscamente"], c:1, e:"Frear = perda de controle. Segurar firme, retirar pé do acelerador, deixar reduzir gradualmente, parar em local seguro."},
+    {s:"DD", q:"O FOG (fadiga + monotonia) em viagens longas é combatido com:", o:["Café apenas","Pausas a cada 2h, variar estímulos, hidratação, sono prévio adequado","Velocidade alta","Música muito alta"], c:1, e:"Café e energético são paliativos. Sono não pode ser substituído. Em viagem longa, planeje pausas e até pernoites."},
+    {s:"DD", q:"O 'PIPE' em direção defensiva significa:", o:["Pneu, ignição, painel, espelho","Prever, Identificar, Prevenir, Eliminar (riscos)","Sem significado","Pista, IPVA, placa, escapamento"], c:1, e:"Fluxo mental para neutralizar perigos antecipadamente. Prever situações, identificar riscos, prevenir (criar margem) e eliminar (agir)."},
+    {s:"DD", q:"Em túnel longo, o procedimento correto inclui:", o:["Farol apagado para não atrapalhar","Farol baixo aceso, distância segura aumentada, atenção a vento na entrada/saída","Acelerar","Buzinar"], c:1, e:"Farol baixo obrigatório (art. 40 IV CTB). Vento e mudança de luz na entrada/saída exigem atenção. Não pare nem ré dentro do túnel."},
+    {s:"DD", q:"Cuidado com pedestre IDOSO atravessando a rua:", o:["Buzinar para apressar","Reduzir velocidade, dar tempo total para travessia, não pressionar","Ignorar","Parar abruptamente"], c:1, e:"Idoso tem reação mais lenta. Espere com paciência. Mesmo princípio para crianças, deficientes, gestantes."},
+    {s:"DD", q:"Ao circular próximo a CICLISTA, a distância lateral mínima é:", o:["50 cm","1 metro","1,5 metro","2,5 metros"], c:2, e:"Resolução CONTRAN: 1,5 metro mínimo na ultrapassagem. Em menos, é infração grave (5 pts)."},
+    {s:"DD", q:"Em saída de curva longa, retomada de velocidade deve ser:", o:["Brusca","Suave e progressiva, conforme o carro alinha","Imediata","Não importa"], c:1, e:"Acelere suavemente após o carro alinhar, evitando perda de aderência traseira (oversteer)."},
+
+    // --- Sinalização (5) ---
+    {s:"SIN", q:"Sinal sonoro do agente: 1 silvo LONGO significa:", o:["Siga","Pare","Atenção, reduza","Emergência"], c:1, e:"1 silvo longo = PARE. 2 silvos curtos = SIGA. 3 silvos curtos = ATENÇÃO/REDUZA. Toques múltiplos = EMERGÊNCIA."},
+    {s:"SIN", q:"Faixa de pedestres TIPO ZEBRA (várias listras brancas paralelas) significa:", o:["Pista exclusiva","Travessia preferencial de pedestres","Sentido proibido","Estacionamento"], c:1, e:"Pedestre na faixa zebrada tem preferência absoluta (art. 70 CTB). Veículo deve parar."},
+    {s:"SIN", q:"Placa A-7 'Via lateral à direita' indica:", o:["Saída","Via secundária se juntando — atenção a veículos entrando","Curva","Estreitamento"], c:1, e:"Losango amarelo com símbolo de via lateral. Atenção a veículos saindo da via secundária."},
+    {s:"SIN", q:"O catadióptrico (refletivo) é usado em:", o:["Para-choques","Tachões, placas, dispositivos refletivos para visibilidade noturna","GPS","Espelhos"], c:1, e:"Material que reflete luz do farol. Usado em tachões (olho-de-gato), placas refletivas, marcações no asfalto."},
+    {s:"SIN", q:"A placa de orientação 'INÍCIO DE PISTA DUPLA' (A-42a) avisa que:", o:["Acabou a estrada","Pista vai se duplicar — atenção, fluxos podem se separar","Curva","Túnel"], c:1, e:"Atenção a mudança de configuração da via, possíveis ultrapassagens."},
+
+    // --- Primeiros Socorros (3) ---
+    {s:"PS", q:"Em vítima de afogamento que voltou a respirar:", o:["Solte-a","Posição lateral de segurança, monitorar, levar ao hospital (risco de complicação tardia)","Dar água","Levantar"], c:1, e:"Afogamento secundário pode ocorrer horas depois (água residual no pulmão). Sempre avalie em hospital."},
+    {s:"PS", q:"Triagem em acidente com várias vítimas — prioridade é:", o:["Crianças sempre","Quem grita mais","Vítima inconsciente, sem respirar/sangramento maciço — ABC ausente","Mais idosos"], c:2, e:"Quem está em risco imediato de vida. Quem grita está consciente e respira. Triagem: ABC ausente = prioridade absoluta."},
+    {s:"PS", q:"O telefone do SAMU é:", o:["190","192","193","911"], c:1, e:"192 SAMU (Serviço de Atendimento Móvel de Urgência). 193 Bombeiros; 190 PM; 191 PRF."},
+
+    // --- Meio Ambiente (3) ---
+    {s:"MA", q:"O catalisador automotivo transforma:", o:["Gasolina em diesel","CO, NOx e HC em CO₂, N₂ e H₂O (menos tóxicos)","Água em vapor","Ar em combustível"], c:1, e:"Reação química catalisada (platina/paládio/ródio) reduz emissão de gases tóxicos. Combustível adulterado pode danificá-lo."},
+    {s:"MA", q:"A carona solidária reduz:", o:["Apenas combustível","Emissões, congestionamento, custo individual e demanda por estacionamento","Apenas barulho","Nada"], c:1, e:"4 pessoas num carro = 1 carro na rua em vez de 4. Apps de carona corporativa multiplicam o efeito."},
+    {s:"MA", q:"Veículos elétricos têm como vantagem ambiental:", o:["Menos consumo","Zero emissão local (escapamento) + menos ruído","Não polui nada nunca","Não usa energia"], c:1, e:"Zero emissão LOCAL. Emissão indireta depende da matriz energética (hidrelétrica/eólica = limpa; carvão = polui)."},
+
+    // --- Mecânica (2) ---
+    {s:"MEC", q:"A correia dentada deve ser trocada:", o:["Nunca","Conforme manual (geralmente 50-80 mil km) — se romper, motor pode quebrar","Apenas quando rasgar","A cada lavagem"], c:1, e:"Sincroniza válvulas e pistões. Romper = válvulas batem em pistões = motor destruído. Trocar preventivamente."},
+    {s:"MEC", q:"As pastilhas de freio devem ser trocadas:", o:["A cada 1.000 km","Quando há sinais (chiado, freio menos eficiente, indicador no painel) — geralmente 30-60 mil km","Anualmente","Junto com pneu"], c:1, e:"Vida útil depende do uso. Chiado metálico = pastilha acabou e está raspando no disco. Trocar pastilha + verificar disco."},
+  ],
 ];
 
 const SUBJECTS = {
